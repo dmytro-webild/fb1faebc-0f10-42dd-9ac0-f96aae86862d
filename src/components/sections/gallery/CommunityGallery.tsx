@@ -76,7 +76,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: "Animação Cyberpunk Loop 4K",
     prompt: "Animação de vídeo cinemático de veículo autónomo em túnel de luz neon",
     imageSrc: "https://img.b2bpic.net/free-photo/high-tech-travel-future-time_23-2151160547.jpg",
-    videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4",
+    videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=1",
     alt: "Animação de veículo futurista num túnel de luz neon",
     author: "PIXORA Lab",
     likes: 620

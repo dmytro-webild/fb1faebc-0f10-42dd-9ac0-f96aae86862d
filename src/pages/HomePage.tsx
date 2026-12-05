@@ -61,7 +61,7 @@ export default function HomePage() {
             {
               title: "Gerador de Imagens",
               description: "Texto para imagem em alta resolução. Converta descrições em artes visuais e fotos hyper-realistas.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg?_wi=2",
               imageAlt: "Portrait of man with uv paint",
               href: "#studio-gerador-imagem",
               linkText: "Gerar Imagem"

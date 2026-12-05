@@ -80,7 +80,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Retrato cinemático de modelo angolana com maquilhagem dourada e iluminação de estúdio profissional",
       style: "Estúdio de Moda",
       aspectRatio: "4:3",
-      imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg?_wi=1",
       alt: "Retrato de modelo com pintura UV em estúdio",
       tag: "Imagem AI"
     }
@@ -220,7 +220,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       style: "Animação 3D Loop",
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/scattered-golden-glitter-particles-background_1017-32774.jpg",
-      videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4",
+      videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=2",
       alt: "Animação 3D de partículas de luz em loop",
       tag: "Vídeo AI"
     }
