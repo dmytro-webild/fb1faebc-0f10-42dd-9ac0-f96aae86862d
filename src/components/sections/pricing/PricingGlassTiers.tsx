@@ -83,7 +83,7 @@ const DEFAULT_ITEMS: Tier[] = [
 export default function PricingGlassTiers({
   tag = "Planos & Investimento",
   title = "Escolha o plano ideal para a sua produção visual",
-  description = "Modelo Freemium flexível com suporte a Multicaixa Express (Kwanza) e cartões internacionais (USD).",
+  description = "Modelo Freemium flexível com suporte a métodos de pagamento locais e moedas internacionais (USD).",
   items = DEFAULT_ITEMS,
   ariaLabel,
   className,
@@ -118,7 +118,7 @@ export default function PricingGlassTiers({
                 currency === "AOA" ? "bg-foreground text-background font-medium shadow-sm" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              🇦🇴 Kwanza (AOA - Multicaixa)
+              💳 Pagamento Local (AOA)
             </button>
             <button
               onClick={() => setCurrency("USD")}

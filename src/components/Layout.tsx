@@ -50,7 +50,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterDrift
           brand="PIXORA AI"
-          note="O seu estúdio criativo de inteligência artificial. Transforme ideias em artes visuais extraordinárias para Angola e o mundo."
+          note="O seu estúdio criativo de inteligência artificial. Transforme ideias em artes visuais extraordinárias para o mundo."
           columns={[
             {
               title: "Ferramentas AI",
@@ -118,7 +118,7 @@ export default function Layout() {
                   href: "#contact"
                 },
                 {
-                  text: "Luanda, Angola (Multicaixa / Global)",
+                  text: "Suporte & Atendimento Global",
                   href: "#contact"
                 }
               ]

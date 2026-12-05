@@ -23,8 +23,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "1",
     category: "Imagens AI",
-    title: "Retrato Futurista Luanda 2099",
-    prompt: "Visão futurista da baía de Luanda em 2099 com arranha-céus flutuantes e arquitetura biomórfica",
+    title: "Retrato Futurista Metrópole 2099",
+    prompt: "Visão futurista de metrópole em 2099 com arranha-céus flutuantes e arquitetura biomórfica",
     imageSrc: "photo://futuristic metropolis skyline sunset golden hour cyberpunk architectural marvel",
     alt: "Visão futurista de cidade costeira com iluminação dourada",
     author: "Kiala M.",
@@ -102,7 +102,7 @@ export default function CommunityGallery() {
           </BlurReveal>
           <BlurReveal as="h2" words="Explore o que é possível criar com o PIXORA AI" delay={0.05} className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-light" />
           <BlurReveal as="p" delay={0.15} className="max-w-[30rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
-            Milhares de criadores em Angola e no mundo utilizam as nossas ferramentas para dar vida a marcas, campanhas publicitárias e projetos artísticos.
+            Milhares de criadores em todo o mundo utilizam as nossas ferramentas para dar vida a marcas, campanhas publicitárias e projetos artísticos.
           </BlurReveal>
 
           {/* Filter Pills */}

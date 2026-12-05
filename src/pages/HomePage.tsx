@@ -24,9 +24,9 @@ export default function HomePage() {
       {/* Hero Section */}
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
-          badge="PIXORA AI v4.2 PRO — Estúdio de Alta Performance (Angola & Global 🌍)"
+          badge="PIXORA AI v4.2 PRO — Estúdio de Alta Performance Global 🌍"
           title="Estúdio Criativo com Inteligência Artificial"
-          description="Transforme ideias em imagens, logótipos, anúncios, capas e vídeos extraordinários. O seu estúdio de criação em Angola e no mundo."
+          description="Transforme ideias em imagens, logótipos, anúncios, capas e vídeos extraordinários. O seu estúdio de criação para o mundo."
           tags={[
             "Gerador de imagens",
             "Criador de logótipos",
@@ -136,7 +136,7 @@ export default function HomePage() {
       {/* Statement Section */}
       <div id="stars" data-webild-section="StatementStarPassage" data-webild-section-id="StatementStarPassage-1" data-section="stars">
         <StatementStarPassage
-          label="Estúdio Inteligente Angola & Global"
+          label="Estúdio Criativo Inteligente Global"
           title="Tecnologia criativa de padrão internacional desenvolvida para dar asas à imaginação"
         />
       </div>
@@ -146,7 +146,7 @@ export default function HomePage() {
         <PricingGlassTiers
           tag="Planos & Investimento"
           title="Escolha o plano ideal para a sua produção visual"
-          description="Modelo Freemium flexível com opção de pagamento em Kwanzas (Multicaixa Express) e moedas internacionais."
+          description="Modelo Freemium flexível com opção de pagamento em moedas locais e internacionais."
           items={[
             {
               title: "Gratuito",
@@ -226,21 +226,21 @@ export default function HomePage() {
           title="O que dizem os nossos utilizadores"
           items={[
             {
-              quote: "O PIXORA AI facilitou imenso a criação de cartazes e conceitos de marca para as nossas campanhas em Luanda.",
+              quote: "O PIXORA AI facilitou imenso a criação de cartazes e conceitos de marca para as nossas campanhas.",
               name: "Rafael Souza",
-              role: "Empreendedor, Luanda",
+              role: "Empreendedor Criativo",
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-handsome-man-posing-studio-with-office-stuff_613910-823.jpg",
               imageAlt: "Retrato de empreendedor em estúdio"
             },
             {
               quote: "A rapidez na geração de logótipos 3D e capas de e-book transformou a produtividade do meu estúdio.",
               name: "Fernanda Ferreira",
-              role: "Designer Visual, Luanda",
+              role: "Designer Visual",
               imageSrc: "https://img.b2bpic.net/free-photo/young-woman-standing-with-coffee-cup-office_23-2148042666.jpg",
               imageAlt: "Retrato de designer visual no escritório"
             },
             {
-              quote: "Geramos anúncios para redes sociais e vídeos em minutos. A facilidade de pagamento local em Angola é excelente.",
+              quote: "Geramos anúncios para redes sociais e vídeos em minutos. A facilidade e flexibilidade dos métodos de pagamento é excelente.",
               name: "Gabriel Martins",
               role: "Especialista em Marketing",
               imageSrc: "https://img.b2bpic.net/free-photo/african-american-freelancer-solving-daily-tasks-with-music-headset_482257-120847.jpg",
@@ -267,8 +267,8 @@ export default function HomePage() {
               description: "Sim! Os planos Pro e Business incluem licença comercial total para usar todas as criações em anúncios, produtos, clientes, redes sociais e capas."
             },
             {
-              title: "Como funcionam os pagamentos em Angola e no mundo?",
-              description: "Aceitamos pagamentos locais em Angola via Multicaixa Express / Kwanza (AOA), bem como cartões Visa, MasterCard e PayPal (USD) para utilizadores internacionais."
+              title: "Como funcionam os pagamentos e moedas aceites?",
+              description: "Aceitamos pagamentos flexíveis via transferência bancária, cartões Visa, MasterCard e PayPal (USD) para utilizadores de todo o mundo."
             },
             {
               title: "Como funcionam as ferramentas de Vídeo e Arte 3D?",
