@@ -108,16 +108,8 @@ export default function HomePage() {
               linkText: "Editar Imagem"
             },
             {
-              title: "Gerador de Vídeos AI",
-              description: "Crie vídeos curtos cinemáticos, clips animados e motion graphics a partir de prompts de texto.",
-              imageSrc: "https://img.b2bpic.net/free-photo/door-leading-magical-world_23-2151038207.jpg",
-              imageAlt: "Door leading to magical world",
-              href: "#studio-gerador-video",
-              linkText: "Gerar Vídeo"
-            },
-            {
               title: "Galeria Pessoal & Exportação",
-              description: "Guarde as suas produções numa biblioteca pessoal e exporte em PNG, SVG, PDF e MP4.",
+              description: "Guarde as suas produções numa biblioteca pessoal e exporte em PNG, SVG e PDF em alta resolução.",
               imageSrc: "https://img.b2bpic.net/free-photo/tablet-near-camera-paper-biscuits-bowl-felt-pens_23-2148036866.jpg",
               imageAlt: "Tablet near camera, paper, biscuits in bowl and felt pens",
               href: "#studio-pro",

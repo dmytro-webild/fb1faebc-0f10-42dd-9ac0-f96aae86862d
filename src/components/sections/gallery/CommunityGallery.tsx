@@ -9,11 +9,10 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 interface GalleryItem {
   id: string;
-  category: "Imagens AI" | "Logótipos" | "Design Publicitário" | "Arte 3D" | "Capas E-book" | "Vídeos AI";
+  category: "Imagens AI" | "Logótipos" | "Design Publicitário" | "Arte 3D" | "Capas E-book";
   title: string;
   prompt: string;
   imageSrc: string;
-  videoSrc?: string;
   alt: string;
   author: string;
   likes: number;
@@ -69,24 +68,13 @@ const GALLERY_ITEMS: GalleryItem[] = [
     alt: "Colorful technology brochure collection",
     author: "Helena G.",
     likes: 195
-  },
-  {
-    id: "6",
-    category: "Vídeos AI",
-    title: "Animação Cyberpunk Loop 4K",
-    prompt: "Animação de vídeo cinemático de veículo autónomo em túnel de luz neon",
-    imageSrc: "https://img.b2bpic.net/free-photo/guy-girl-kiss-tram-misted-glass_1153-4730.jpg",
-    videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=1",
-    alt: "Animação de veículo futurista num túnel de luz neon",
-    author: "PIXORA Lab",
-    likes: 620
   }
 ];
 
 export default function CommunityGallery() {
   const [activeCategory, setActiveCategory] = useState<string>("Todas");
 
-  const categories = ["Todas", "Imagens AI", "Logótipos", "Design Publicitário", "Arte 3D", "Capas E-book", "Vídeos AI"];
+  const categories = ["Todas", "Imagens AI", "Logótipos", "Design Publicitário", "Arte 3D", "Capas E-book"];
 
   const filteredItems = activeCategory === "Todas"
     ? GALLERY_ITEMS
@@ -133,23 +121,11 @@ export default function CommunityGallery() {
             <BlurReveal key={item.id} delay={(idx % 3) * 0.1} className="kit-card flex flex-col gap-4 p-4 lg:p-6 group h-full">
               {/* Media Display */}
               <div className="relative isolate aspect-[4/3] w-full overflow-hidden border border-border bg-black/40">
-                {item.videoSrc ? (
-                  <video
-                    src={item.videoSrc}
-                    poster={item.imageSrc}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                ) : (
-                  <Media
-                    src={item.imageSrc}
-                    alt={item.alt}
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                )}
+                <Media
+                  src={item.imageSrc}
+                  alt={item.alt}
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
 
                 <span className="absolute top-3 left-3 border border-border bg-black/80 px-2.5 py-1 font-mono text-[length:var(--text-label)] text-foreground backdrop-blur-md">
                   {item.category}

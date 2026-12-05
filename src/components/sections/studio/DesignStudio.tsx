@@ -12,7 +12,6 @@ import {
   Layout,
   Box,
   Sliders,
-  Video,
   Download,
   Bookmark,
   Copy,
@@ -54,8 +53,7 @@ export type StudioTab =
   | "design-publicitario"
   | "arte-3d"
   | "gerador-capas"
-  | "editor-imagem"
-  | "gerador-video";
+  | "editor-imagem";
 
 export interface PresetItem {
   id: string;
@@ -66,7 +64,6 @@ export interface PresetItem {
   resolution?: string;
   lighting?: string;
   imageSrc: string;
-  videoSrc?: string;
   alt: string;
   tag: string;
   colors?: string[];
@@ -330,42 +327,6 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       cfgScale: 7.0,
       seed: 5019283
     }
-  ],
-  "gerador-video": [
-    {
-      id: "vid-1",
-      prompt: "Vídeo cinemático em movimento lento de cidade futurista iluminada à noite sob chuva neon 8K",
-      negativePrompt: "flicker, baixa taxa de quadros, borrão",
-      style: "Cinemático AI",
-      aspectRatio: "16:9",
-      resolution: "8K Master",
-      lighting: "Neon Cyberpunk",
-      imageSrc: "https://img.b2bpic.net/free-photo/city-night-view_1417-1618.jpg",
-      videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
-      alt: "Animação de vídeo cinemático de cidade futurista 60fps",
-      tag: "Vídeo AI MP4",
-      colors: ["#030712", "#0284C7", "#38BDF8", "#F43F5E", "#A855F7"],
-      renderTime: "1.42s",
-      cfgScale: 8.5,
-      seed: 9482019
-    },
-    {
-      id: "vid-2",
-      prompt: "Animação 3D fluida de partículas de luz em rotação suave e transformação holográfica",
-      negativePrompt: "saltos na animação, artefactos",
-      style: "Animação 3D Loop",
-      aspectRatio: "1:1",
-      resolution: "4K Ultra",
-      lighting: "Luz Dramática",
-      imageSrc: "https://img.b2bpic.net/free-photo/abstract-smooth-elegant-blue-background_1017-46759.jpg",
-      videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=2",
-      alt: "Animação 3D de partículas de luz em loop 4K",
-      tag: "Vídeo Loop 3D",
-      colors: ["#451A03", "#B45309", "#F59E0B", "#FCD34D", "#FFFFFF"],
-      renderTime: "1.18s",
-      cfgScale: 8.0,
-      seed: 7392018
-    }
   ]
 };
 
@@ -399,11 +360,6 @@ const SUGGESTIONS: Record<StudioTab, string[]> = {
     "Aumentar resolução para 4K Ultra HD e realçar nitidez dos olhos e pele com retoque AI",
     "Remover fundo mantendo detalhes de transparência e substituir por estúdio com softbox",
     "Transformar foto diurna em cena noturna iluminada por luzes de neon e reflexos na água"
-  ],
-  "gerador-video": [
-    "Vídeo de 5s com zoom suave em paisagem de dunas de areia ao anoitecer em 60fps",
-    "Animação em loop de logo 3D giratório com reflexos metálicos e brilho holográfico",
-    "Travelling cinemático por interior de galeria de arte contemporânea com iluminação suave"
   ]
 };
 
@@ -418,7 +374,7 @@ const PROMPT_TAG_CATEGORIES = [
   },
   {
     category: "Detalhes & Textura",
-    tags: ["+ Textura Mármore", "+ Vidro Fosco", "+ Folha Dourada", "+ Crómio Líquido", "+ Fundo Transparente", "+ Motion 60fps"]
+    tags: ["+ Textura Mármore", "+ Vidro Fosco", "+ Folha Dourada", "+ Crómio Líquido", "+ Fundo Transparente", "+ Nitidez Ultra 8K"]
   }
 ];
 
@@ -525,7 +481,7 @@ export default function DesignStudio() {
   const steps = [
     `A interpretar prompt de utilizador: "${(prompt || "").slice(0, 36)}${(prompt || "").length > 36 ? "..." : ""}"`,
     `A otimizar parâmetros no servidor neural [${selectedRegion}] (${selectedRes})...`,
-    `A sintetizar ${activeTab === "gerador-logo" ? "emblema vetorial 3D" : activeTab === "design-publicitario" ? "arte publicitária" : activeTab === "arte-3d" ? "modelo holográfico 3D" : activeTab === "gerador-capas" ? "capa de alta definição" : activeTab === "gerador-video" ? "clip cinemático MP4" : "imagem 8K Master"}...`,
+    `A sintetizar ${activeTab === "gerador-logo" ? "emblema vetorial 3D" : activeTab === "design-publicitario" ? "arte publicitária" : activeTab === "arte-3d" ? "modelo holográfico 3D" : activeTab === "gerador-capas" ? "capa de alta definição" : "imagem 8K Master"}...`,
     `A aplicar acabamento com iluminação (${selectedLighting}) e pós-processamento (${samplerSteps} steps, CFG ${cfgScale})...`
   ];
 
@@ -616,8 +572,7 @@ export default function DesignStudio() {
         "design-publicitario": "Publicidade",
         "arte-3d": "Arte 3D",
         "gerador-capas": "Capa",
-        "editor-imagem": "Edição AI",
-        "gerador-video": "Vídeo MP4"
+        "editor-imagem": "Edição AI"
       };
 
       const newGenItem: PresetItem = {
@@ -629,11 +584,10 @@ export default function DesignStudio() {
         resolution: selectedRes,
         lighting: selectedLighting,
         imageSrc: newImageSrc,
-        videoSrc: activeTab === "gerador-video" ? (currentResult.videoSrc || "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4") : undefined,
         alt: `Design personalizado gerado por PIXORA AI: ${currentPromptText}`,
         tag: tabTagMap[activeTab] || "Design AI",
         colors: generatedColors,
-        renderTime: activeTab === "gerador-video" ? "1.24s" : "0.36s",
+        renderTime: "0.36s",
         cfgScale,
         seed: nextSeed,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -643,7 +597,7 @@ export default function DesignStudio() {
       setGenerationHistory((prev) => [newGenItem, ...prev.slice(0, 15)]);
       showToast("🎉 Novo design sintetizado em alta performance!");
     }, 1700);
-  }, [isGenerating, prompt, activeTab, isSeedRandom, seed, steps.length, generateImageSrcFromPrompt, selectedStyle, customImageUpload, generateColorsFromPrompt, negativePrompt, selectedRatio, selectedRes, selectedLighting, currentResult.videoSrc, cfgScale, showToast]);
+  }, [isGenerating, prompt, activeTab, isSeedRandom, seed, steps.length, generateImageSrcFromPrompt, selectedStyle, customImageUpload, generateColorsFromPrompt, negativePrompt, selectedRatio, selectedRes, selectedLighting, cfgScale, showToast]);
 
   // Sync with Hash Navigation & Hotkeys
   useEffect(() => {
@@ -662,8 +616,6 @@ export default function DesignStudio() {
         matchedTab = "gerador-capas";
       } else if (hash.includes("editor-imagem") || hash.includes("editor")) {
         matchedTab = "editor-imagem";
-      } else if (hash.includes("gerador-video") || hash.includes("video")) {
-        matchedTab = "gerador-video";
       } else if (hash.includes("gerador-imagem") || hash.includes("imagem")) {
         matchedTab = "gerador-imagem";
       }
@@ -784,18 +736,6 @@ export default function DesignStudio() {
   };
 
   const handleRealDownload = () => {
-    if (currentResult.videoSrc && activeTab === "gerador-video") {
-      const a = document.createElement("a");
-      a.href = currentResult.videoSrc;
-      a.download = `pixora-ai-${activeTab}-${Date.now()}.mp4`;
-      a.target = "_blank";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast("📥 Transferência do vídeo MP4 iniciada!");
-      return;
-    }
-
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.src = currentResult.imageSrc;
@@ -928,7 +868,7 @@ export default function DesignStudio() {
               <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                 Estúdio de Criação IA de Alta Performance
               </BlurReveal>
-              <BlurReveal as="h2" words="Crie arte, logótipos, publicidade e vídeos em tempo real" delay={0.05} className="max-w-[24ch] text-balance text-[length:var(--text-h1)] font-light mt-1" />
+              <BlurReveal as="h2" words="Crie arte, logótipos, publicidade e capas 3D em tempo real" delay={0.05} className="max-w-[24ch] text-balance text-[length:var(--text-h1)] font-light mt-1" />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -954,7 +894,7 @@ export default function DesignStudio() {
             Descreva detalhadamente a sua visão em texto ou carregue imagens próprias. O motor PIXORA AI processa as suas especificações em milissegundos com renderização fotográfica de padrão global.
           </BlurReveal>
 
-          {/* Tab Navigation Bar (All 7 Specialized Tools) */}
+          {/* Tab Navigation Bar (All Specialized Tools) */}
           <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-6">
             <button
               onClick={() => handleTabChange("gerador-imagem")}
@@ -1032,19 +972,6 @@ export default function DesignStudio() {
             >
               <Sliders className="size-4" />
               <span>Editor 4K & Retoque</span>
-            </button>
-
-            <button
-              onClick={() => handleTabChange("gerador-video")}
-              className={cn(
-                "flex items-center gap-2 border px-3.5 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all cursor-pointer",
-                activeTab === "gerador-video"
-                  ? "border-foreground bg-foreground text-background font-medium shadow-md"
-                  : "border-border bg-background/50 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
-              )}
-            >
-              <Video className="size-4" />
-              <span>Gerador de Vídeos</span>
             </button>
           </div>
         </div>
@@ -1441,25 +1368,12 @@ export default function DesignStudio() {
                   </div>
                 ) : (
                   <div className="group relative size-full flex items-center justify-center overflow-hidden">
-                    {currentResult.videoSrc && activeTab === "gerador-video" ? (
-                      <video
-                        src={currentResult.videoSrc}
-                        poster={currentResult.imageSrc}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        style={getMediaFilterStyle()}
-                        className="size-full object-cover transition-all duration-300"
-                      />
-                    ) : (
-                      <Media
-                        src={currentResult.imageSrc}
-                        alt={currentResult.alt}
-                        style={getMediaFilterStyle()}
-                        className="size-full object-cover transition-all duration-300"
-                      />
-                    )}
+                    <Media
+                      src={currentResult.imageSrc}
+                      alt={currentResult.alt}
+                      style={getMediaFilterStyle()}
+                      className="size-full object-cover transition-all duration-300"
+                    />
 
                     {/* Bottom Prompt Caption Bar */}
                     <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 transition-opacity duration-300">
@@ -1859,15 +1773,6 @@ export default function DesignStudio() {
                     )}
                   >
                     Editor 4K AI
-                  </button>
-                  <button
-                    onClick={() => handleTabChange("gerador-video")}
-                    className={cn(
-                      "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer col-span-2",
-                      activeTab === "gerador-video" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
-                    )}
-                  >
-                    Gerador de Vídeos MP4
                   </button>
                 </div>
               </div>
