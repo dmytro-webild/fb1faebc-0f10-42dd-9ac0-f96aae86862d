@@ -70,8 +70,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Fotografia hyper-realista de um leão majestoso banhado em luzes neon futuristas na savana à noite",
       style: "Fotorrealista",
       aspectRatio: "1:1",
-      imageSrc: "photo://hyper-realistic lion in neon lights night savannah studio lighting",
-      alt: "Bright lion in studio with neon lighting",
+      imageSrc: "https://img.b2bpic.net/free-photo/neon-hologram-tiger_23-2151558685.jpg",
+      alt: "Neon hologram of tiger",
       tag: "Imagem AI",
       colors: ["#050B14", "#4FE895", "#38BDF8", "#F43F5E", "#A855F7"]
     },
@@ -80,8 +80,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Paisagem surrealista de ilhas flutuantes com vegetação luminosa, rios de cristal e arquitetura quântica",
       style: "Cyberpunk Neon",
       aspectRatio: "16:9",
-      imageSrc: "photo://surreal floating islands luminous vegetation crystal rivers quantum architecture",
-      alt: "Lamp with fantasy futuristic design",
+      imageSrc: "https://img.b2bpic.net/free-photo/view-rock-formations-with-nature-landscape_23-2151723190.jpg",
+      alt: "View of rock formations with nature landscape",
       tag: "Imagem AI",
       colors: ["#020617", "#38BDF8", "#818CF8", "#C084FC", "#F472B6"]
     },
@@ -90,8 +90,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Retrato cinemático de modelo angolana com maquilhagem dourada e iluminação de estúdio profissional",
       style: "Estúdio de Moda",
       aspectRatio: "4:3",
-      imageSrc: "photo://cinematic portrait of african woman model golden makeup studio lighting",
-      alt: "Retrato de modelo com pintura UV em estúdio",
+      imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-posing-with-gold-body-painting_23-2150466346.jpg",
+      alt: "Side view woman posing with gold body painting",
       tag: "Imagem AI",
       colors: ["#09090B", "#F59E0B", "#4FE895", "#06B6D4", "#EC4899"]
     }
@@ -102,8 +102,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Logótipo minimalista e geométrico para startup de energia renovável 'Solis Energy', linhas limpas em verde e ciano",
       style: "Vetor Minimalista",
       aspectRatio: "1:1",
-      imageSrc: "photo://minimalist geometric logo green cyan renewable energy clean lines vector",
-      alt: "Minimal line logos concept set",
+      imageSrc: "https://img.b2bpic.net/free-vector/ecology-concept-paper-style_23-2148427432.jpg",
+      alt: "Ecology concept in paper style",
       tag: "Logótipo",
       colors: ["#064E3B", "#10B981", "#34D399", "#06B6D4", "#F8FAFC"]
     },
@@ -112,8 +112,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Emblema 3D futurista para estúdio de inovação tecnológica com acabamento em crómio, titânio e vidro fosco",
       style: "Emblema 3D",
       aspectRatio: "1:1",
-      imageSrc: "photo://futuristic 3d emblem logo chrome titanium frosted glass tech",
-      alt: "Realistic silver frame template 3D logo",
+      imageSrc: "https://img.b2bpic.net/free-psd/sale-object-3d-render-isolated-illustration_47987-27692.jpg",
+      alt: "Sale Object 3d Render Isolated Illustration",
       tag: "Logótipo 3D",
       colors: ["#0F172A", "#64748B", "#94A3B8", "#E2E8F0", "#38BDF8"]
     },
@@ -122,8 +122,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Símbolo vetorial premium para marca de café gourmet africano com grão de café estilizado e folha dourada",
       style: "Monograma Elegante",
       aspectRatio: "1:1",
-      imageSrc: "photo://premium vector coffee logo stylized bean gold leaf gourmet coffee brand",
-      alt: "3d travel icon with airplane",
+      imageSrc: "https://img.b2bpic.net/free-vector/gold-frame-wedding-monogram-logo-templates-collection_384344-1907.jpg",
+      alt: "Gold frame Wedding monogram logo templates collection",
       tag: "Logótipo",
       colors: ["#451A03", "#D97706", "#F59E0B", "#FCD34D", "#FFFFFF"]
     }
@@ -134,8 +134,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Cartaz publicitário de grande impacto para festival de música em Luanda com tipografia audaz e efeito de luz neon",
       style: "Cartaz de Evento",
       aspectRatio: "9:16",
-      imageSrc: "photo://music festival advertising poster bold typography neon light effect",
-      alt: "Cyberpunk boy illustration advert",
+      imageSrc: "https://img.b2bpic.net/free-psd/y2k-fest-poster_23-2152006888.jpg",
+      alt: "Y2k fest poster",
       tag: "Publicidade",
       colors: ["#0D0221", "#FF007F", "#00F0FF", "#7F00FF", "#FFFFFF"]
     },
@@ -144,8 +144,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Banner promocional de e-commerce para lançamento de smartphone dobrável premium com profundidade 3D",
       style: "Banner E-commerce",
       aspectRatio: "16:9",
-      imageSrc: "photo://ecommerce banner advertisement premium foldable smartphone product mockup 3d",
-      alt: "Smartphone mockup floating on white surface",
+      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
+      alt: "ecommerce banner advertisement premium foldable smartphone product mockup 3d",
       tag: "Publicidade",
       colors: ["#0F172A", "#3B82F6", "#60A5FA", "#93C5FD", "#F8FAFC"]
     },
@@ -154,8 +154,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Anúncio para redes sociais de agência imobiliária de luxo apresentando vila moderna em ilha tropical",
       style: "Anúncio Social Media",
       aspectRatio: "1:1",
-      imageSrc: "photo://luxury real estate social media ad modern villa tropical island architecture",
-      alt: "Hand drawn new year poster",
+      imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694053.jpg",
+      alt: "Luxurious villa with modern architectural design",
       tag: "Publicidade",
       colors: ["#0C4A6E", "#0284C7", "#38BDF8", "#F59E0B", "#FFFFFF"]
     }
@@ -166,8 +166,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Render 3D de esfera holográfica com reflexos quânticos e partículas cintilantes em ambiente de laboratório escuro",
       style: "Arte Tridimensional",
       aspectRatio: "1:1",
-      imageSrc: "photo://3d render holographic sphere quantum reflections glowing particles dark lab",
-      alt: "Future visions business and technology concept 3D",
+      imageSrc: "https://img.b2bpic.net/free-photo/abstract-background-with-light-purple-blue-sphere_23-2148235897.jpg",
+      alt: "Abstract background with light purple and blue sphere",
       tag: "Arte 3D",
       colors: ["#030712", "#4FE895", "#06B6D4", "#3B82F6", "#8B5CF6"]
     },
@@ -176,8 +176,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Composição 3D surrealista de líquido ferromagnético metálico suspenso com iluminação dramática de estúdio",
       style: "Mockup de Estúdio",
       aspectRatio: "16:9",
-      imageSrc: "photo://3d abstract ferromagnetic liquid metallic suspended shapes studio lighting",
-      alt: "Ferrofluidic magnetic shape with green shades",
+      imageSrc: "https://img.b2bpic.net/free-photo/abstract-formed-by-color-dissolving-water_1112-1927.jpg",
+      alt: "abstract formed by color dissolving in water",
       tag: "Arte 3D",
       colors: ["#052E16", "#15803D", "#4FE895", "#A7F3D0", "#FFFFFF"]
     }
@@ -188,8 +188,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Capa de e-book inovadora sobre Inteligência Artificial, economia digital e transformação tecnológica em África",
       style: "Capa E-book",
       aspectRatio: "4:3",
-      imageSrc: "photo://ebook cover artificial intelligence digital economy tech african innovation",
-      alt: "3d rendering of cartoon welcome door",
+      imageSrc: "https://img.b2bpic.net/free-photo/futurism-perspective-digital-nomads-lifestyle_23-2151252481.jpg",
+      alt: "Futurism perspective of digital nomads lifestyle",
       tag: "Capa E-book",
       colors: ["#0F172A", "#1E293B", "#38BDF8", "#4FE895", "#F8FAFC"]
     },
@@ -198,8 +198,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Capa de álbum musical com iluminação neon cyberpunk, tons violeta e tipografia futurista",
       style: "Capa de Álbum",
       aspectRatio: "1:1",
-      imageSrc: "photo://music album cover cyberpunk neon lighting violet aesthetic futuristic typography",
-      alt: "Person wearing VR glasses neon album cover",
+      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
+      alt: "music album cover cyberpunk neon lighting violet aesthetic futuristic typography",
       tag: "Capa de Álbum",
       colors: ["#2E1065", "#7E22CE", "#C084FC", "#F472B6", "#06B6D4"]
     }
@@ -210,8 +210,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Upscale 4K Ultra HD com nitidez extrema, correção de iluminação de estúdio e remoção de ruído",
       style: "Upscale 4K & Retoque",
       aspectRatio: "16:9",
-      imageSrc: "photo://4k ultra hd sharp model portrait studio lighting professional photo retouch",
-      alt: "Beautiful female model photography umbrella",
+      imageSrc: "https://img.b2bpic.net/free-photo/glamour-female-model-with-short-brown-hair-black-dress-posing-near-light-wall_613910-7036.jpg",
+      alt: "Glamour female model with short brown hair in black dress posing near light wall.",
       tag: "Edição 4K",
       colors: ["#18181B", "#27272A", "#A1A1AA", "#F43F5E", "#FFFFFF"]
     },
@@ -220,8 +220,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Remoção de fundo com recorte cirúrgico de cabelo e substituição por ambiente de estúdio moderno com luz suave",
       style: "Remover Fundo AI",
       aspectRatio: "1:1",
-      imageSrc: "photo://clean cutout portrait model in modern soft light studio background replacement",
-      alt: "Attractive female in white shirt edit mockup",
+      imageSrc: "https://img.b2bpic.net/free-photo/half-naked-model-white-trousers-stands-before-white-wall-studio_8353-5480.jpg",
+      alt: "Half-naked model in white trousers stands before a white wall in the studio",
       tag: "Edição AI",
       colors: ["#0F172A", "#38BDF8", "#818CF8", "#F472B6", "#FFFFFF"]
     }
@@ -232,7 +232,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Vídeo cinemático em movimento lento de cidade futurista iluminada à noite sob chuva neon 8K",
       style: "Cinemático AI",
       aspectRatio: "16:9",
-      imageSrc: "photo://cinematic slow motion futuristic neon city night rain 8k",
+      imageSrc: "https://img.b2bpic.net/free-photo/city-night-view_1417-1618.jpg",
       videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
       alt: "Animação de vídeo cinemático de cidade futurista",
       tag: "Vídeo AI",
@@ -243,7 +243,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Animação 3D fluida de partículas de luz em rotação suave e transformação holográfica",
       style: "Animação 3D Loop",
       aspectRatio: "1:1",
-      imageSrc: "photo://3d glowing particles rotating loop light background",
+      imageSrc: "https://img.b2bpic.net/free-photo/abstract-smooth-elegant-blue-background_1017-46759.jpg",
       videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=2",
       alt: "Animação 3D de partículas de luz em loop",
       tag: "Vídeo AI",
@@ -408,7 +408,7 @@ export default function DesignStudio() {
     const categoryTerm = tabKeywordMap[tab] || "design";
     const searchPhrase = `${cleanPrompt} ${style} ${categoryTerm}`.trim();
 
-    return `photo://${searchPhrase}`;
+    return `https://img.b2bpic.net/free-photo/close-up-person-using-computer-make-use-text-video-with-ai_482257-119684.jpg`;
   }, []);
 
   const generateColorsFromPrompt = useCallback((userPrompt: string, style: string): string[] => {
