@@ -57,27 +57,27 @@ export default function Layout() {
               links: [
                 {
                   text: "Gerador de Imagens",
-                  href: "#studio"
+                  href: "#studio-gerador-imagem"
                 },
                 {
                   text: "Criador de Logótipos",
-                  href: "#studio"
+                  href: "#studio-gerador-logo"
                 },
                 {
                   text: "Design Publicitário",
-                  href: "#studio"
+                  href: "#studio-design-publicitario"
                 },
                 {
                   text: "Arte 3D & Capas",
-                  href: "#studio"
+                  href: "#studio-arte-3d"
                 },
                 {
                   text: "Editor de Imagens",
-                  href: "#studio"
+                  href: "#studio-editor-imagem"
                 },
                 {
                   text: "Gerador de Vídeos",
-                  href: "#studio"
+                  href: "#studio-gerador-video"
                 }
               ]
             },
