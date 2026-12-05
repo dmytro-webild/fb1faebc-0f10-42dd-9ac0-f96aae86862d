@@ -2,6 +2,7 @@ import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
 
 type HeroDriftProps = {
+  badge?: string;
   title?: string;
   description?: string;
   tags?: string[];
@@ -12,6 +13,7 @@ type HeroDriftProps = {
 };
 
 export default function HeroDrift({
+  badge,
   title = "Motion that answers back",
   description = "It follows your pointer, your scroll and your pause, and it moves in reply.",
   tags = ["Particle engine", "Scroll morphs", "Pointer field"],
@@ -22,8 +24,19 @@ export default function HeroDrift({
 }: HeroDriftProps) {
   return (
     <section aria-label="Introduction" data-drift="hero" className={`relative h-svh min-h-[40rem] overflow-x-clip ${className ?? ""}`}>
-      <div className="mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[15svh]">
-        <BlurReveal as="h1" words={title} delay={introDelay} className="max-w-[11ch] text-balance text-[length:var(--text-display)]" />
+      <div className="mx-auto flex h-full w-[var(--container)] flex-col pb-7 pt-24 lg:pb-[1.625rem] lg:pt-[12svh]">
+        {badge && (
+          <BlurReveal delay={introDelay} className="mb-4 flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 border border-border bg-background/80 px-3 py-1 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-foreground backdrop-blur-md">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              </span>
+              <span>{badge}</span>
+            </span>
+          </BlurReveal>
+        )}
+        <BlurReveal as="h1" words={title} delay={introDelay + 0.05} className="max-w-[11ch] text-balance text-[length:var(--text-display)]" />
         <div className="flex-1" />
         <div className="relative">
           <div aria-hidden="true" className="absolute -left-[50vw] -right-[50vw] top-0 h-px bg-border lg:bg-[linear-gradient(90deg,var(--border)_0_33%,transparent_33%_67%,var(--border)_67%)]" />

@@ -24,6 +24,7 @@ export default function HomePage() {
       {/* Hero Section */}
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
+          badge="PIXORA AI v4.2 PRO — Estúdio de Alta Performance (Angola & Global 🌍)"
           title="Estúdio Criativo com Inteligência Artificial"
           description="Transforme ideias em imagens, logótipos, anúncios, capas e vídeos extraordinários. O seu estúdio de criação em Angola e no mundo."
           tags={[
