@@ -47,16 +47,16 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Fotografia hyper-realista de um leão majestoso banhado em luzes neon futuristas",
       style: "Fotorrealista",
       aspectRatio: "1:1",
-      imageSrc: "photo://hyperrealistic futuristic lion in neon lights cinematic photo",
-      alt: "Fotografia hyper-realista de um leão em luzes neon",
+      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
+      alt: "Bright lion in studio",
       tag: "Imagem AI"
     },
     {
       prompt: "Paisagem surrealista de ilhas flutuantes com vegetação luminosa e cascatas de cristal",
       style: "Cyberpunk",
       aspectRatio: "16:9",
-      imageSrc: "photo://surreal floating islands with glowing flora and crystal waterfalls digital art",
-      alt: "Paisagem surrealista com ilhas flutuantes luminosas",
+      imageSrc: "https://img.b2bpic.net/free-photo/lamp-with-fantasy-futuristic-design_23-2151101588.jpg",
+      alt: "Lamp with fantasy futuristic design",
       tag: "Imagem AI"
     }
   ],
@@ -65,16 +65,16 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Logótipo minimalista e geométrico para startup de energia renovável 'Solis', vetor elegante",
       style: "Vetor Minimalista",
       aspectRatio: "1:1",
-      imageSrc: "photo://minimalist geometric logo concept on dark background modern brand identity vector",
-      alt: "Logótipo minimalista geométrico para startup de tecnologia",
+      imageSrc: "https://img.b2bpic.net/free-vector/minimal-line-logos-concept-set_1017-33242.jpg",
+      alt: "Minimal line logos concept set",
       tag: "Logótipo"
     },
     {
       prompt: "Emblema 3D futurista para estúdio de inovação tecnológica com acabamento em crómio e vidro",
       style: "Emblema 3D",
       aspectRatio: "1:1",
-      imageSrc: "photo://futuristic 3d badge emblem logo design chrome and glass finish isolated",
-      alt: "Emblema 3D futurista com brilho metálico",
+      imageSrc: "https://img.b2bpic.net/free-vector/realistic-silver-frame-template_23-2149246932.jpg",
+      alt: "Realistic silver frame template",
       tag: "Logótipo 3D"
     }
   ],
@@ -83,16 +83,16 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Cartaz publicitário de evento de música eletrónica em Luanda com tipografia arrojada e brilho neon",
       style: "Cartaz de Evento",
       aspectRatio: "9:16",
-      imageSrc: "photo://modern event poster banner typography glowing neon music festival poster",
-      alt: "Cartaz publicitário de festival de música com estilo neon",
+      imageSrc: "https://img.b2bpic.net/free-photo/cyberpunk-boy-illustration_23-2151728183.jpg",
+      alt: "Cyberpunk boy illustration",
       tag: "Publicidade"
     },
     {
       prompt: "Banner promocional para lançamento de smartphone dobrável premium com efeito tridimensional",
       style: "Banner E-commerce",
       aspectRatio: "16:9",
-      imageSrc: "photo://premium tech gadget advertisement banner luxury smartphone promotional design",
-      alt: "Banner promocional para produto de tecnologia premium",
+      imageSrc: "https://img.b2bpic.net/free-photo/smartphone-with-id-card-mockup-floating-white-surface_187299-48091.jpg",
+      alt: "Smartphone with ID card mockup floating on a white surface",
       tag: "Publicidade"
     }
   ],
@@ -101,16 +101,16 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Render 3D de esfera holográfica com reflexos dinâmicos e partículas flutuantes em estúdio escuro",
       style: "Arte Tridimensional",
       aspectRatio: "1:1",
-      imageSrc: "photo://3d rendered abstract holographic sphere floating particles dark studio background",
-      alt: "Render 3D de esfera holográfica com iluminação dramática",
+      imageSrc: "https://img.b2bpic.net/free-photo/future-visions-business-technology-concept_23-2151893410.jpg",
+      alt: "Future visions business and technology concept",
       tag: "Arte 3D"
     },
     {
       prompt: "Capa de e-book sobre inteligência artificial e o futuro dos negócios digitais",
       style: "Capa E-book",
       aspectRatio: "4:3",
-      imageSrc: "photo://futuristic ebook cover design digital business AI concept high quality",
-      alt: "Capa de e-book sobre inteligência artificial e negócios",
+      imageSrc: "https://img.b2bpic.net/free-photo/person-wearing-high-tech-vr-glasses-while-surrounded-by-bright-blue-neon-colors_23-2151255089.jpg",
+      alt: "Person wearing high-tech vr glasses while surrounded by bright blue neon colors",
       tag: "Capa E-book"
     }
   ],
@@ -119,16 +119,16 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Upscale 4K e melhoramento de nitidez com remoção automática de ruído e iluminação de estúdio",
       style: "Upscale 4K & Retoque",
       aspectRatio: "16:9",
-      imageSrc: "photo://high resolution enhanced portrait studio lighting portrait detail upscale",
-      alt: "Imagem melhorada em alta resolução com iluminação de estúdio",
+      imageSrc: "https://img.b2bpic.net/free-photo/beautiful-female-model-photography-umbrella_23-2148424402.jpg",
+      alt: "Beautiful female model and photography umbrella",
       tag: "Edição"
     },
     {
       prompt: "Remoção de fundo com recorte preciso de cabelo e substituição por ambiente futurista",
       style: "Remover Fundo",
       aspectRatio: "1:1",
-      imageSrc: "photo://portrait of professional model with clean background replacement creative studio",
-      alt: "Retrato com remoção e substituição de fundo profissional",
+      imageSrc: "https://img.b2bpic.net/free-photo/attractive-caucasian-blonde-female-white-shirt-posing-brown-wall_181624-46170.jpg",
+      alt: "Attractive caucasian blonde female in a white shirt posing on a brown wall",
       tag: "Edição"
     }
   ],
@@ -137,7 +137,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Vídeo cinemático em movimento lento de cidade futurista iluminada à noite sob chuva",
       style: "Cinemático AI",
       aspectRatio: "16:9",
-      imageSrc: "photo://cinematic futuristic city at night rain neon lights slow motion",
+      imageSrc: "https://img.b2bpic.net/free-photo/beautiful-city-view_23-2151002675.jpg",
       videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
       alt: "Animação de vídeo cinemático de cidade futurista",
       tag: "Vídeo AI"
@@ -146,7 +146,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Animação 3D fluida de partículas de luz em rotação suave e transformação holográfica",
       style: "Animação 3D",
       aspectRatio: "1:1",
-      imageSrc: "photo://abstract 3d glowing particle loops motion graphics wallpaper",
+      imageSrc: "https://img.b2bpic.net/free-photo/scattered-golden-glitter-particles-background_1017-32774.jpg",
       videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4",
       alt: "Animação 3D de partículas de luz em loop",
       tag: "Vídeo AI"
