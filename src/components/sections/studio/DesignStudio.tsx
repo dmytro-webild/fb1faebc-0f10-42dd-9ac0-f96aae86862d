@@ -3,6 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
 import Media from "@/components/kit/Media";
+import CyberpunkBackground from "@/components/effects/CyberpunkBackground";
 import {
   Sparkles,
   Wand2,
@@ -852,16 +853,22 @@ export default function DesignStudio() {
   const currentColors = currentResult.colors || ["#0F172A", "#38BDF8", "#4FE895", "#F59E0B", "#EC4899"];
 
   return (
-    <section id="studio" aria-label="Estúdio de Criação PIXORA AI" className="relative py-[var(--section-space)] text-foreground">
+    <section id="studio" aria-label="Estúdio de Criação PIXORA AI" className="relative py-[var(--section-space)] text-foreground overflow-hidden">
+      <CyberpunkBackground aestheticRef="84" />
       <canvas ref={canvasRef} className="hidden" />
 
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+      <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
         {/* Top Professional Engine Diagnostics Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-background/80 px-4 py-2.5 backdrop-blur-md font-mono text-[length:var(--text-label)] text-muted-foreground shadow-sm">
           <div className="flex flex-wrap items-center gap-4">
             <span className="flex items-center gap-1.5 text-foreground font-medium">
               <Cpu className="size-4 text-foreground" />
               <span>PIXORA Neural Core v4.5</span>
+            </span>
+
+            <span className="flex items-center gap-1 text-cyan-400 bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-500/30 text-xs shadow-[0_0_8px_rgba(0,243,255,0.2)]">
+              <Zap className="size-3 text-cyan-400 animate-pulse" />
+              <span>CYBERPUNK // LOOP REF 84</span>
             </span>
 
             <span className="flex items-center gap-1">
