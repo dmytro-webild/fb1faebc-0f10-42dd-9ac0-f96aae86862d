@@ -144,7 +144,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Banner promocional de e-commerce para lançamento de smartphone dobrável premium com profundidade 3D",
       style: "Banner E-commerce",
       aspectRatio: "16:9",
-      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg?_wi=1",
       alt: "ecommerce banner advertisement premium foldable smartphone product mockup 3d",
       tag: "Publicidade",
       colors: ["#0F172A", "#3B82F6", "#60A5FA", "#93C5FD", "#F8FAFC"]
@@ -198,7 +198,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Capa de álbum musical com iluminação neon cyberpunk, tons violeta e tipografia futurista",
       style: "Capa de Álbum",
       aspectRatio: "1:1",
-      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
+      imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg?_wi=2",
       alt: "music album cover cyberpunk neon lighting violet aesthetic futuristic typography",
       tag: "Capa de Álbum",
       colors: ["#2E1065", "#7E22CE", "#C084FC", "#F472B6", "#06B6D4"]
