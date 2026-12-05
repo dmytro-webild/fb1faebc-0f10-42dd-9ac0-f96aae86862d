@@ -109,8 +109,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Símbolo vetorial premium para marca de café gourmet africano com grão de café estilizado e folha dourada",
       style: "Monograma Elegante",
       aspectRatio: "1:1",
-      imageSrc: "https://img.b2bpic.net/free-photo/travel-3d-render-logo-illustration_460848-11288.jpg",
-      alt: "Travel 3D Render Logo illustration",
+      imageSrc: "https://img.b2bpic.net/free-photo/3d-travel-icon-with-airplane_23-2151037370.jpg",
+      alt: "3d travel icon with airplane",
       tag: "Logótipo"
     }
   ],
@@ -138,8 +138,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Anúncio para redes sociais de agência imobiliária de luxo apresentando vila moderna em ilha tropical",
       style: "Anúncio Social Media",
       aspectRatio: "1:1",
-      imageSrc: "https://img.b2bpic.net/free-photo/new-year-2025-neon-wallpaper_23-2151891986.jpg",
-      alt: "New year neon poster advert",
+      imageSrc: "https://img.b2bpic.net/free-psd/hand-drawn-new-year-2023-poster_23-2149909285.jpg",
+      alt: "Hand drawn new year 2023 poster",
       tag: "Publicidade"
     }
   ],
@@ -158,8 +158,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Composição 3D surrealista de líquido ferromagnético metálico suspenso com iluminação dramática de estúdio",
       style: "Mockup de Estúdio",
       aspectRatio: "16:9",
-      imageSrc: "https://img.b2bpic.net/free-photo/ferromagnetic-liquid-metal-with-copy-space_23-2148253657.jpg",
-      alt: "Ferromagnetic liquid metal 3D render",
+      imageSrc: "https://img.b2bpic.net/free-photo/ferrofluidic-magnetic-shape-with-green-shades_23-2148253579.jpg",
+      alt: "Ferrofluidic magnetic shape with green shades",
       tag: "Arte 3D"
     }
   ],
@@ -169,8 +169,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       prompt: "Capa de e-book inovadora sobre Inteligência Artificial, economia digital e transformação tecnológica em África",
       style: "Capa E-book",
       aspectRatio: "4:3",
-      imageSrc: "https://img.b2bpic.net/free-photo/door-leading-magical-world_23-2151038232.jpg",
-      alt: "Door leading to magical world e-book cover",
+      imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-cartoon-welcome-door_23-2151645486.jpg",
+      alt: "3d rendering of cartoon welcome door",
       tag: "Capa E-book"
     },
     {
