@@ -14,21 +14,33 @@ export default function Layout() {
               href: "#home"
             },
             {
+              name: "Estúdio AI",
+              href: "#studio"
+            },
+            {
               name: "Ferramentas",
               href: "#services"
             },
             {
-              name: "Sobre",
-              href: "#stars"
+              name: "Galeria",
+              href: "#gallery"
             },
             {
-              name: "Preços",
+              name: "Planos e Preços",
               href: "#pricing"
+            },
+            {
+              name: "FAQ",
+              href: "#faq"
+            },
+            {
+              name: "Contacto",
+              href: "#contact"
             }
           ]}
           primaryButton={{
-            text: "Contacto",
-            href: "#contact"
+            text: "Abrir Estúdio",
+            href: "#studio"
           }}
         />
       </header>
@@ -41,36 +53,48 @@ export default function Layout() {
           note="O seu estúdio criativo de inteligência artificial. Transforme ideias em artes visuais extraordinárias para Angola e o mundo."
           columns={[
             {
-              title: "Ferramentas",
+              title: "Ferramentas AI",
               links: [
                 {
                   text: "Gerador de Imagens",
-                  href: "#services"
+                  href: "#studio"
                 },
                 {
                   text: "Criador de Logótipos",
-                  href: "#services"
+                  href: "#studio"
                 },
                 {
                   text: "Design Publicitário",
-                  href: "#services"
+                  href: "#studio"
                 },
                 {
-                  text: "Planos e Preços",
-                  href: "#pricing"
+                  text: "Arte 3D & Capas",
+                  href: "#studio"
+                },
+                {
+                  text: "Editor de Imagens",
+                  href: "#studio"
+                },
+                {
+                  text: "Gerador de Vídeos",
+                  href: "#studio"
                 }
               ]
             },
             {
-              title: "Empresa",
+              title: "Plataforma",
               links: [
                 {
-                  text: "Sobre Nós",
-                  href: "#stars"
+                  text: "Estúdio de Criação",
+                  href: "#studio"
                 },
                 {
-                  text: "Depoimentos",
-                  href: "#testimonial"
+                  text: "Galeria de Comunidade",
+                  href: "#gallery"
+                },
+                {
+                  text: "Planos e Preços",
+                  href: "#pricing"
                 },
                 {
                   text: "Perguntas Frequentes",
@@ -79,18 +103,22 @@ export default function Layout() {
               ]
             },
             {
-              title: "Contacto",
+              title: "Empresa & Suporte",
               links: [
                 {
-                  text: "Abrir Estúdio",
+                  text: "Sobre Nós",
                   href: "#home"
                 },
                 {
-                  text: "contacto@pixora.ai",
-                  href: "mailto:contacto@pixora.ai"
+                  text: "Depoimentos",
+                  href: "#testimonial"
                 },
                 {
-                  text: "Luanda, Angola",
+                  text: "Contacto & Suporte",
+                  href: "#contact"
+                },
+                {
+                  text: "Luanda, Angola (Multicaixa / Global)",
                   href: "#contact"
                 }
               ]
