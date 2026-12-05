@@ -27,7 +27,14 @@ import {
   Contrast,
   SlidersHorizontal,
   Eye,
-  CheckCircle2
+  CheckCircle2,
+  ZoomIn,
+  ZoomOut,
+  Grid,
+  Pipette,
+  RotateCcw,
+  Layers,
+  Sparkle
 } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -51,6 +58,7 @@ export interface PresetItem {
   alt: string;
   tag: string;
   resolution?: string;
+  colors?: string[];
 }
 
 const STORAGE_KEY = "pixora_ai_studio_gallery_v1";
@@ -64,7 +72,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg",
       alt: "Bright lion in studio with neon lighting",
-      tag: "Imagem AI"
+      tag: "Imagem AI",
+      colors: ["#050B14", "#4FE895", "#38BDF8", "#F43F5E", "#A855F7"]
     },
     {
       id: "img-2",
@@ -73,7 +82,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "16:9",
       imageSrc: "https://img.b2bpic.net/free-photo/lamp-with-fantasy-futuristic-design_23-2151101588.jpg",
       alt: "Lamp with fantasy futuristic design",
-      tag: "Imagem AI"
+      tag: "Imagem AI",
+      colors: ["#020617", "#38BDF8", "#818CF8", "#C084FC", "#F472B6"]
     },
     {
       id: "img-3",
@@ -82,7 +92,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "4:3",
       imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg?_wi=1",
       alt: "Retrato de modelo com pintura UV em estúdio",
-      tag: "Imagem AI"
+      tag: "Imagem AI",
+      colors: ["#09090B", "#F59E0B", "#4FE895", "#06B6D4", "#EC4899"]
     }
   ],
   "gerador-logo": [
@@ -93,7 +104,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-vector/minimal-line-logos-concept-set_1017-33242.jpg",
       alt: "Minimal line logos concept set",
-      tag: "Logótipo"
+      tag: "Logótipo",
+      colors: ["#064E3B", "#10B981", "#34D399", "#06B6D4", "#F8FAFC"]
     },
     {
       id: "logo-2",
@@ -102,7 +114,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-vector/realistic-silver-frame-template_23-2149246932.jpg",
       alt: "Realistic silver frame template 3D logo",
-      tag: "Logótipo 3D"
+      tag: "Logótipo 3D",
+      colors: ["#0F172A", "#64748B", "#94A3B8", "#E2E8F0", "#38BDF8"]
     },
     {
       id: "logo-3",
@@ -111,7 +124,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/3d-travel-icon-with-airplane_23-2151037370.jpg",
       alt: "3d travel icon with airplane",
-      tag: "Logótipo"
+      tag: "Logótipo",
+      colors: ["#451A03", "#D97706", "#F59E0B", "#FCD34D", "#FFFFFF"]
     }
   ],
   "design-publicitario": [
@@ -122,7 +136,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "9:16",
       imageSrc: "https://img.b2bpic.net/free-photo/cyberpunk-boy-illustration_23-2151728183.jpg",
       alt: "Cyberpunk boy illustration advert",
-      tag: "Publicidade"
+      tag: "Publicidade",
+      colors: ["#0D0221", "#FF007F", "#00F0FF", "#7F00FF", "#FFFFFF"]
     },
     {
       id: "pub-2",
@@ -131,7 +146,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "16:9",
       imageSrc: "https://img.b2bpic.net/free-photo/smartphone-with-id-card-mockup-floating-white-surface_187299-48091.jpg",
       alt: "Smartphone mockup floating on white surface",
-      tag: "Publicidade"
+      tag: "Publicidade",
+      colors: ["#0F172A", "#3B82F6", "#60A5FA", "#93C5FD", "#F8FAFC"]
     },
     {
       id: "pub-3",
@@ -139,8 +155,9 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       style: "Anúncio Social Media",
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-psd/hand-drawn-new-year-2023-poster_23-2149909285.jpg",
-      alt: "Hand drawn new year 2023 poster",
-      tag: "Publicidade"
+      alt: "Hand drawn new year poster",
+      tag: "Publicidade",
+      colors: ["#0C4A6E", "#0284C7", "#38BDF8", "#F59E0B", "#FFFFFF"]
     }
   ],
   "arte-3d": [
@@ -151,7 +168,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/future-visions-business-technology-concept_23-2151893410.jpg",
       alt: "Future visions business and technology concept 3D",
-      tag: "Arte 3D"
+      tag: "Arte 3D",
+      colors: ["#030712", "#4FE895", "#06B6D4", "#3B82F6", "#8B5CF6"]
     },
     {
       id: "3d-2",
@@ -160,7 +178,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "16:9",
       imageSrc: "https://img.b2bpic.net/free-photo/ferrofluidic-magnetic-shape-with-green-shades_23-2148253579.jpg",
       alt: "Ferrofluidic magnetic shape with green shades",
-      tag: "Arte 3D"
+      tag: "Arte 3D",
+      colors: ["#052E16", "#15803D", "#4FE895", "#A7F3D0", "#FFFFFF"]
     }
   ],
   "gerador-capas": [
@@ -171,7 +190,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "4:3",
       imageSrc: "https://img.b2bpic.net/free-photo/3d-rendering-cartoon-welcome-door_23-2151645486.jpg",
       alt: "3d rendering of cartoon welcome door",
-      tag: "Capa E-book"
+      tag: "Capa E-book",
+      colors: ["#0F172A", "#1E293B", "#38BDF8", "#4FE895", "#F8FAFC"]
     },
     {
       id: "capa-2",
@@ -180,7 +200,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/person-wearing-high-tech-vr-glasses-while-surrounded-by-bright-blue-neon-colors_23-2151255089.jpg",
       alt: "Person wearing VR glasses neon album cover",
-      tag: "Capa de Álbum"
+      tag: "Capa de Álbum",
+      colors: ["#2E1065", "#7E22CE", "#C084FC", "#F472B6", "#06B6D4"]
     }
   ],
   "editor-imagem": [
@@ -191,7 +212,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "16:9",
       imageSrc: "https://img.b2bpic.net/free-photo/beautiful-female-model-photography-umbrella_23-2148424402.jpg",
       alt: "Beautiful female model photography umbrella",
-      tag: "Edição 4K"
+      tag: "Edição 4K",
+      colors: ["#18181B", "#27272A", "#A1A1AA", "#F43F5E", "#FFFFFF"]
     },
     {
       id: "edit-2",
@@ -200,7 +222,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       aspectRatio: "1:1",
       imageSrc: "https://img.b2bpic.net/free-photo/attractive-caucasian-blonde-female-white-shirt-posing-brown-wall_181624-46170.jpg",
       alt: "Attractive female in white shirt edit mockup",
-      tag: "Edição AI"
+      tag: "Edição AI",
+      colors: ["#0F172A", "#38BDF8", "#818CF8", "#F472B6", "#FFFFFF"]
     }
   ],
   "gerador-video": [
@@ -212,7 +235,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       imageSrc: "https://img.b2bpic.net/free-photo/beautiful-city-view_23-2151002675.jpg",
       videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
       alt: "Animação de vídeo cinemático de cidade futurista",
-      tag: "Vídeo AI"
+      tag: "Vídeo AI",
+      colors: ["#030712", "#0284C7", "#38BDF8", "#F43F5E", "#A855F7"]
     },
     {
       id: "vid-2",
@@ -222,7 +246,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       imageSrc: "https://img.b2bpic.net/free-photo/scattered-golden-glitter-particles-background_1017-32774.jpg",
       videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=2",
       alt: "Animação 3D de partículas de luz em loop",
-      tag: "Vídeo AI"
+      tag: "Vídeo AI",
+      colors: ["#451A03", "#B45309", "#F59E0B", "#FCD34D", "#FFFFFF"]
     }
   ]
 };
@@ -265,13 +290,25 @@ const SUGGESTIONS: Record<StudioTab, string[]> = {
   ]
 };
 
+const PROMPT_MODIFIERS = [
+  "+ 8K Ultra HD",
+  "+ Octane Render",
+  "+ Iluminação de Estúdio",
+  "+ Cyberpunk Neon",
+  "+ Vetor Minimalista",
+  "+ Capa Editorial",
+  "+ Fundo Transparente",
+  "+ Motion 60fps"
+];
+
 const FILTER_PRESETS = [
-  { name: "Original", brightness: 100, contrast: 100, saturate: 100, grayscale: 0, sepia: 0, blur: 0 },
-  { name: "Vibrante AI", brightness: 110, contrast: 115, saturate: 140, grayscale: 0, sepia: 0, blur: 0 },
-  { name: "Preto & Branco", brightness: 105, contrast: 125, saturate: 0, grayscale: 100, sepia: 0, blur: 0 },
-  { name: "Cinema Warm", brightness: 100, contrast: 110, saturate: 110, grayscale: 0, sepia: 30, blur: 0 },
-  { name: "Cyber Neon", brightness: 115, contrast: 130, saturate: 160, grayscale: 0, sepia: 0, blur: 0 },
-  { name: "Suave / Soft", brightness: 105, contrast: 90, saturate: 95, grayscale: 0, sepia: 10, blur: 0.5 }
+  { name: "Original", brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0 },
+  { name: "Vibrante AI", brightness: 110, contrast: 115, saturate: 140, hueRotate: 0, blur: 0 },
+  { name: "Preto & Branco", brightness: 105, contrast: 125, saturate: 0, hueRotate: 0, blur: 0 },
+  { name: "Cinema Warm", brightness: 100, contrast: 110, saturate: 110, hueRotate: 15, blur: 0 },
+  { name: "Cyber Neon", brightness: 115, contrast: 130, saturate: 160, hueRotate: 280, blur: 0 },
+  { name: "Suave / Soft", brightness: 105, contrast: 90, saturate: 95, hueRotate: 0, blur: 0.5 },
+  { name: "Ultra Sharp 4K", brightness: 105, contrast: 120, saturate: 115, hueRotate: 0, blur: 0 }
 ];
 
 export default function DesignStudio() {
@@ -312,11 +349,16 @@ export default function DesignStudio() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customImageUpload, setCustomImageUpload] = useState<string | null>(null);
 
-  // Live image filter state
+  // Live Canvas View Controls
+  const [zoomLevel, setZoomLevel] = useState(100);
+  const [showGrid, setShowGrid] = useState(false);
+  const [showWatermark, setShowWatermark] = useState(false);
+
+  // Live Image Filter State
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
   const [saturate, setSaturate] = useState(100);
-  const [grayscale, setGrayscale] = useState(0);
+  const [hueRotate, setHueRotate] = useState(0);
   const [blur, setBlur] = useState(0);
   const [activeFilterName, setActiveFilterName] = useState("Original");
 
@@ -324,6 +366,7 @@ export default function DesignStudio() {
 
   useEffect(() => {
     try {
+      localStorage.getItem(STORAGE_KEY);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedGallery));
     } catch {
       // ignore
@@ -347,9 +390,16 @@ export default function DesignStudio() {
     setBrightness(preset.brightness);
     setContrast(preset.contrast);
     setSaturate(preset.saturate);
-    setGrayscale(preset.grayscale);
+    setHueRotate(preset.hueRotate);
     setBlur(preset.blur);
   }, []);
+
+  const resetFilters = useCallback(() => {
+    applyFilterPreset(FILTER_PRESETS[0]);
+    setZoomLevel(100);
+    setShowGrid(false);
+    setShowWatermark(false);
+  }, [applyFilterPreset]);
 
   const handleTabChange = useCallback((tab: StudioTab) => {
     setActiveTab(tab);
@@ -359,9 +409,8 @@ export default function DesignStudio() {
       setCurrentResult(presets[0]);
       setSelectedStyle(presets[0].style);
     }
-    // Reset filters
-    applyFilterPreset(FILTER_PRESETS[0]);
-  }, [applyFilterPreset]);
+    resetFilters();
+  }, [resetFilters]);
 
   // Sync with Hash Navigation
   useEffect(() => {
@@ -419,6 +468,12 @@ export default function DesignStudio() {
     showToast("✨ Prompt aprimorado com inteligência artificial!");
   };
 
+  const appendModifierTag = (tag: string) => {
+    if (prompt.includes(tag)) return;
+    setPrompt((prev) => (prev.trim() ? `${prev.trim()}, ${tag}` : tag));
+    showToast(`🪄 Tag '${tag}' adicionada ao prompt!`);
+  };
+
   const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -434,7 +489,8 @@ export default function DesignStudio() {
         aspectRatio: "Personalizado",
         imageSrc: dataUrl,
         alt: file.name,
-        tag: "Upload Próprio"
+        tag: "Upload Próprio",
+        colors: ["#1E293B", "#38BDF8", "#4FE895", "#F59E0B", "#FFFFFF"]
       };
       setCurrentResult(customItem);
       showToast("📷 Imagem carregada com sucesso no Editor!");
@@ -498,6 +554,11 @@ export default function DesignStudio() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyHexColor = (hex: string) => {
+    navigator.clipboard.writeText(hex);
+    showToast(`🎨 Código de cor ${hex} copiado!`);
+  };
+
   const handleRealDownload = () => {
     if (currentResult.videoSrc && activeTab === "gerador-video") {
       const a = document.createElement("a");
@@ -520,8 +581,15 @@ export default function DesignStudio() {
       canvas.height = img.naturalHeight || 1024;
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) grayscale(${grayscale}%) blur(${blur}px)`;
+        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px)`;
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        
+        if (showWatermark) {
+          ctx.font = "bold 24px monospace";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+          ctx.fillText("PIXORA PRO 8K", canvas.width - 220, canvas.height - 30);
+        }
+
         try {
           const mimeType = exportFormat === "JPG" ? "image/jpeg" : exportFormat === "WEBP" ? "image/webp" : "image/png";
           const dataUrl = canvas.toDataURL(mimeType, 0.95);
@@ -546,9 +614,13 @@ export default function DesignStudio() {
 
   const getMediaFilterStyle = () => {
     return {
-      filter: `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) grayscale(${grayscale}%) blur(${blur}px)`
+      filter: `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px)`,
+      transform: `scale(${zoomLevel / 100})`,
+      transformOrigin: "center center"
     };
   };
+
+  const currentColors = currentResult.colors || ["#0F172A", "#38BDF8", "#4FE895", "#F59E0B", "#EC4899"];
 
   return (
     <section id="studio" aria-label="Estúdio de Criação PIXORA AI" className="relative py-[var(--section-space)] text-foreground">
@@ -740,8 +812,26 @@ export default function DesignStudio() {
                 />
               </div>
 
-              {/* Quick Prompt Suggestions */}
+              {/* Modifier Tags Pills */}
               <div className="flex flex-col gap-2">
+                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1">
+                  <Sparkle className="size-3" /> Tags Rápidas de Estilo:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {PROMPT_MODIFIERS.map((mod) => (
+                    <button
+                      key={mod}
+                      onClick={() => appendModifierTag(mod)}
+                      className="border border-border bg-background/60 px-2.5 py-1 font-mono text-[length:var(--text-label)] text-muted-foreground hover:border-foreground hover:text-foreground transition-all cursor-pointer"
+                    >
+                      {mod}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Quick Prompt Suggestions */}
+              <div className="flex flex-col gap-2 border-t border-border pt-3">
                 <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Exemplos rápidos:</span>
                 <div className="flex flex-col gap-1.5">
                   {SUGGESTIONS[activeTab].map((sug, idx) => (
@@ -874,28 +964,80 @@ export default function DesignStudio() {
           <div className="kit-card flex flex-col justify-between gap-6 p-[1.375rem] lg:col-span-7 lg:p-8">
             <div className="flex flex-col gap-4">
               {/* Status Bar */}
-              <div className="flex items-center justify-between border-b border-border pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   <Eye className="size-4 text-foreground" />
                   <span>Resultado & Canvas Interativo</span>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)]">
-                  <span className="border border-border bg-background/60 px-2 py-0.5 text-foreground">
-                    {currentResult.tag}
-                  </span>
-                  <span className="border border-border bg-background/60 px-2 py-0.5 text-muted-foreground">
-                    {selectedRatio}
-                  </span>
-                  <span className="border border-border bg-background/60 px-2 py-0.5 text-muted-foreground">
-                    {selectedRes}
-                  </span>
+
+                {/* Zoom & Grid Controls */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setZoomLevel((z) => Math.max(50, z - 25))}
+                    className="border border-border p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    title="Zoom Out (-25%)"
+                  >
+                    <ZoomOut className="size-3.5" />
+                  </button>
+                  <span className="font-mono text-[length:var(--text-label)] text-foreground">{zoomLevel}%</span>
+                  <button
+                    onClick={() => setZoomLevel((z) => Math.min(200, z + 25))}
+                    className="border border-border p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    title="Zoom In (+25%)"
+                  >
+                    <ZoomIn className="size-3.5" />
+                  </button>
+
+                  <button
+                    onClick={() => setShowGrid((g) => !g)}
+                    className={cn(
+                      "border p-1 transition-colors cursor-pointer ml-1",
+                      showGrid ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"
+                    )}
+                    title="Alternar Grelha de Enquadramento"
+                  >
+                    <Grid className="size-3.5" />
+                  </button>
+
+                  <button
+                    onClick={() => setShowWatermark((w) => !w)}
+                    className={cn(
+                      "border p-1 transition-colors cursor-pointer",
+                      showWatermark ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"
+                    )}
+                    title="Marca d'Água PIXORA 8K"
+                  >
+                    <Layers className="size-3.5" />
+                  </button>
                 </div>
               </div>
 
-              {/* Canvas Image Container with Filters */}
-              <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-black/50 shadow-inner">
+              {/* Canvas Image Container with Filters and Overlays */}
+              <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-black/50 shadow-inner flex items-center justify-center">
+                {/* Rule of Thirds Grid Overlay */}
+                {showGrid && (
+                  <div className="absolute inset-0 z-20 pointer-events-none border border-foreground/30 grid grid-cols-3 grid-rows-3">
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                    <div className="border border-foreground/20" />
+                  </div>
+                )}
+
+                {/* Watermark Overlay */}
+                {showWatermark && (
+                  <div className="absolute top-4 left-4 z-20 pointer-events-none border border-foreground/40 bg-black/70 px-2.5 py-1 font-mono text-[length:var(--text-label)] text-foreground backdrop-blur-md">
+                    PIXORA 8K PRO MASTER
+                  </div>
+                )}
+
                 {isGenerating ? (
-                  <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                  <div className="flex h-full flex-col items-center justify-center p-6 text-center z-10">
                     <div className="relative flex size-16 items-center justify-center">
                       <div className="absolute inset-0 rounded-full border-2 border-foreground border-t-transparent animate-spin" />
                       <Sparkles className="size-6 text-foreground animate-pulse" />
@@ -911,7 +1053,7 @@ export default function DesignStudio() {
                     </div>
                   </div>
                 ) : (
-                  <div className="group relative size-full">
+                  <div className="group relative size-full flex items-center justify-center overflow-hidden">
                     {currentResult.videoSrc && activeTab === "gerador-video" ? (
                       <video
                         src={currentResult.videoSrc}
@@ -933,7 +1075,7 @@ export default function DesignStudio() {
                     )}
 
                     {/* Overlay Prompt */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 transition-opacity duration-300">
+                    <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 transition-opacity duration-300">
                       <p className="font-mono text-[length:var(--text-label)] text-foreground/90 line-clamp-2">
                         "{currentResult.prompt}"
                       </p>
@@ -941,13 +1083,36 @@ export default function DesignStudio() {
 
                     <button
                       onClick={() => setIsModalOpen(true)}
-                      className="absolute top-3 right-3 border border-border bg-black/70 p-2 text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute top-3 right-3 z-10 border border-border bg-black/70 p-2 text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                       title="Abrir em Ecrã Inteiro"
                     >
                       <Maximize2 className="size-4" />
                     </button>
                   </div>
                 )}
+              </div>
+
+              {/* Color Palette Extractor Bar */}
+              <div className="flex items-center justify-between border border-border bg-background/40 p-3">
+                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1.5">
+                  <Pipette className="size-3.5 text-foreground" />
+                  <span>Paleta de Cores Extraída da Arte:</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  {currentColors.map((hex, i) => (
+                    <button
+                      key={i}
+                      onClick={() => handleCopyHexColor(hex)}
+                      className="size-6 border border-border transition-transform hover:scale-110 cursor-pointer shadow-sm relative group"
+                      style={{ backgroundColor: hex }}
+                      title={`Copiar ${hex}`}
+                    >
+                      <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block border border-border bg-black px-1.5 py-0.5 font-mono text-[10px] text-white whitespace-nowrap z-30">
+                        {hex}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Live Canvas Image Filters Panel */}
@@ -957,7 +1122,17 @@ export default function DesignStudio() {
                     <SlidersHorizontal className="size-3.5" />
                     <span>Filtros & Ajustes de Cor ao Vivo:</span>
                   </span>
-                  <span className="font-mono text-[length:var(--text-label)] text-foreground">Filtro: {activeFilterName}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[length:var(--text-label)] text-foreground">Filtro: {activeFilterName}</span>
+                    <button
+                      onClick={resetFilters}
+                      className="font-mono text-[length:var(--text-label)] text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+                      title="Resetar Ajustes"
+                    >
+                      <RotateCcw className="size-3" />
+                      <span>Reset</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Preset Filters Buttons */}
@@ -979,7 +1154,7 @@ export default function DesignStudio() {
                 </div>
 
                 {/* Fine Control Sliders */}
-                <div className="grid grid-cols-3 gap-3 pt-1 border-t border-border">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 border-t border-border">
                   <div className="flex flex-col gap-1">
                     <div className="flex justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
                       <span className="flex items-center gap-1"><Sun className="size-3" /> Brilho</span>
@@ -1024,6 +1199,21 @@ export default function DesignStudio() {
                       className="w-full accent-foreground cursor-pointer"
                     />
                   </div>
+
+                  <div className="flex flex-col gap-1">
+                    <div className="flex justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
+                      <span className="flex items-center gap-1"><Palette className="size-3" /> Matiz</span>
+                      <span>{hueRotate}°</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="360"
+                      value={hueRotate}
+                      onChange={(e) => { setHueRotate(Number(e.target.value)); setActiveFilterName("Personalizado"); }}
+                      className="w-full accent-foreground cursor-pointer"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1054,10 +1244,10 @@ export default function DesignStudio() {
                     onChange={(e) => setExportFormat(e.target.value)}
                     className="border border-border bg-background px-2 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:outline-none cursor-pointer"
                   >
-                    <option value="PNG">PNG</option>
-                    <option value="JPG">JPG</option>
-                    <option value="WEBP">WEBP</option>
-                    <option value="SVG">SVG (Vetor)</option>
+                    <option value="PNG">PNG (Alta Resolução)</option>
+                    <option value="JPG">JPG (Compacto)</option>
+                    <option value="WEBP">WEBP (Web Otimizado)</option>
+                    <option value="SVG">SVG (Estrutura Vetorial)</option>
                   </select>
 
                   <button
