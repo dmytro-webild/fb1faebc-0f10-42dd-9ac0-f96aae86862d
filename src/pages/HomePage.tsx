@@ -61,64 +61,64 @@ export default function HomePage() {
             {
               title: "Gerador de Imagens",
               description: "Texto para imagem em alta resolução. Converta descrições em artes visuais e fotos hyper-realistas.",
-              imageSrc: "photo://hyperrealistic artistic portrait digital creation vivid lighting",
-              imageAlt: "Exemplo de geração de imagem realista por inteligência artificial",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg",
+              imageAlt: "Portrait of man with uv paint",
               href: "#studio",
               linkText: "Gerar Imagem"
             },
             {
               title: "Criador de Logótipos",
               description: "Desenvolva conceitos de marca, símbolos vetoriais modernos e emblemas 3D corporativos.",
-              imageSrc: "photo://modern minimalist logo concept symbol vector design",
-              imageAlt: "Conceito de logótipo moderno e vetorial",
+              imageSrc: "https://img.b2bpic.net/free-vector/house-home-apartment-logo-collection-vector-illustration_384344-1706.jpg",
+              imageAlt: "House home apartment logo collection vector illustration",
               href: "#studio",
               linkText: "Criar Logótipo"
             },
             {
               title: "Design Publicitário",
               description: "Monte cartazes de eventos, banners para redes sociais e anúncios para campanhas de marketing.",
-              imageSrc: "photo://creative advertising poster banner digital design promo",
-              imageAlt: "Cartaz publicitário de evento com design arrojado",
+              imageSrc: "https://img.b2bpic.net/free-psd/designer-template-design_23-2151802980.jpg",
+              imageAlt: "Designer template design",
               href: "#studio",
               linkText: "Criar Anúncio"
             },
             {
               title: "Arte 3D Tridimensional",
               description: "Gere objetos 3D, composições holográficas e mockups de estúdio com iluminação realista.",
-              imageSrc: "photo://abstract 3d holographic shape floating in dark studio",
-              imageAlt: "Render tridimensional 3D com iluminação de estúdio",
+              imageSrc: "https://img.b2bpic.net/free-photo/aesthetic-background-with-abstract-sunset-projector-lamp_53876-103697.jpg",
+              imageAlt: "Aesthetic background with abstract sunset projector lamp",
               href: "#studio",
               linkText: "Renderizar 3D"
             },
             {
               title: "Gerador de Capas",
               description: "Crie capas marcantes para e-books, livros digitais, apresentações e embalagens de produtos.",
-              imageSrc: "photo://futuristic ebook book cover design dark sleek",
-              imageAlt: "Capa de e-book com design futurista",
+              imageSrc: "https://img.b2bpic.net/free-photo/graphic-2d-colorful-wallpaper-with-grainy-gradients_23-2151001668.jpg",
+              imageAlt: "Graphic 2d colorful wallpaper with grainy gradients",
               href: "#studio",
               linkText: "Criar Capa"
             },
             {
               title: "Editor de Imagens AI",
               description: "Upscale para 4K, remoção automática de fundo, retoques de iluminação e mudança de estilos.",
-              imageSrc: "photo://high quality upscale detail photo edit studio retouch",
-              imageAlt: "Edição de foto e upscale em alta definição",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-photographers-photo-art-concept_23-2148565561.jpg",
+              imageAlt: "Woman and photographers photo art concept",
               href: "#studio",
               linkText: "Editar Imagem"
             },
             {
               title: "Gerador de Vídeos AI",
               description: "Crie vídeos curtos cinemáticos, clips animados e motion graphics a partir de prompts de texto.",
-              imageSrc: "photo://cinematic slow motion video frame neon city",
-              imageAlt: "Frame de vídeo cinemático gerado por IA",
+              imageSrc: "https://img.b2bpic.net/free-photo/door-leading-magical-world_23-2151038207.jpg",
+              imageAlt: "Door leading to magical world",
               href: "#studio",
               linkText: "Gerar Vídeo"
             },
             {
               title: "Galeria Pessoal & Exportação",
               description: "Guarde as suas produções numa biblioteca pessoal e exporte em PNG, SVG, PDF e MP4.",
-              imageSrc: "photo://digital media library collection design portfolio",
-              imageAlt: "Galeria pessoal de criações digitais organizadas",
+              imageSrc: "https://img.b2bpic.net/free-photo/tablet-near-camera-paper-biscuits-bowl-felt-pens_23-2148036866.jpg",
+              imageAlt: "Tablet near camera, paper, biscuits in bowl and felt pens",
               href: "#studio",
               linkText: "Ver Galeria"
             }
