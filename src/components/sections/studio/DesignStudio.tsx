@@ -87,7 +87,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
     },
     {
       id: "img-3",
-      prompt: "Retrato cinemático de modelo angolana com maquilhagem dourada e iluminação de estúdio profissional",
+      prompt: "Retrato cinemático de modelo elegante com maquilhagem dourada e iluminação de estúdio profissional",
       style: "Estúdio de Moda",
       aspectRatio: "4:3",
       imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-posing-with-gold-body-painting_23-2150466346.jpg",
@@ -131,7 +131,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
   "design-publicitario": [
     {
       id: "pub-1",
-      prompt: "Cartaz publicitário de grande impacto para festival de música em Luanda com tipografia audaz e efeito de luz neon",
+      prompt: "Cartaz publicitário de grande impacto para festival de música com tipografia audaz e efeito de luz neon",
       style: "Cartaz de Evento",
       aspectRatio: "9:16",
       imageSrc: "https://img.b2bpic.net/free-psd/y2k-fest-poster_23-2152006888.jpg",
@@ -255,8 +255,8 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
 const SUGGESTIONS: Record<StudioTab, string[]> = {
   "gerador-imagem": [
     "Retrato de astronauta em estilo pintura a óleo cinemática com cores vibrantes",
-    "Carro desportivo futurista a percorrer avenida cyberpunk à chuva em Luanda",
-    "Ilustração minimalista de arquitetura moderna africana sob luz do pôr do sol"
+    "Carro desportivo futurista a percorrer avenida cyberpunk à chuva",
+    "Ilustração minimalista de arquitetura moderna sob luz do pôr do sol"
   ],
   "gerador-logo": [
     "Monograma minimalista com as letras 'P' e 'X' interligadas em gradiente dourado",
@@ -265,7 +265,7 @@ const SUGGESTIONS: Record<StudioTab, string[]> = {
   ],
   "design-publicitario": [
     "Banner para campanha de moda urbana com tipografia audaz e fundo vibrante",
-    "Anúncio para redes sociais de agência imobiliária de luxo em Luanda",
+    "Anúncio para redes sociais de agência imobiliária de luxo",
     "Cartaz para conferência internacional de inovação e inteligência artificial"
   ],
   "arte-3d": [
@@ -274,7 +274,7 @@ const SUGGESTIONS: Record<StudioTab, string[]> = {
     "Escultura abstrata holográfica flutuante em espaço de galeria moderna"
   ],
   "gerador-capas": [
-    "Capa de e-book sobre 'O Poder do Marketing Digital em Angola'",
+    "Capa de e-book sobre 'O Poder do Marketing Digital Global'",
     "Capa de livro de ficção científica com órbita planetária e portais de luz",
     "Design de capa de produto digital para curso online de design 3D"
   ],
@@ -385,28 +385,10 @@ export default function DesignStudio() {
     `A aplicar acabamento com iluminação (${selectedLighting}) e qualidade (${selectedRes})...`
   ];
 
-  const generateImageSrcFromPrompt = useCallback((userPrompt: string, style: string, tab: StudioTab, customUpload: string | null): string => {
+  const generateImageSrcFromPrompt = useCallback((_userPrompt: string, _style: string, tab: StudioTab, customUpload: string | null): string => {
     if (customUpload && tab === "editor-imagem") {
       return customUpload;
     }
-    
-    const cleanPrompt = userPrompt
-      .replace(/[^\w\s\u00C0-\u024F]/gi, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const tabKeywordMap: Record<StudioTab, string> = {
-      "gerador-imagem": "photo digital art illustration",
-      "gerador-logo": "logo symbol vector branding icon design",
-      "design-publicitario": "poster banner advertisement graphic design",
-      "arte-3d": "3d render 3d graphic artwork octane",
-      "gerador-capas": "book cover album cover graphic design",
-      "editor-imagem": "4k high quality portrait photo retouch",
-      "gerador-video": "cinematic scene video preview"
-    };
-
-    const categoryTerm = tabKeywordMap[tab] || "design";
-    const searchPhrase = `${cleanPrompt} ${style} ${categoryTerm}`.trim();
 
     return `https://img.b2bpic.net/free-photo/close-up-person-using-computer-make-use-text-video-with-ai_482257-119684.jpg`;
   }, []);
@@ -709,7 +691,7 @@ export default function DesignStudio() {
           </div>
 
           <BlurReveal as="p" delay={0.15} className="max-w-[38rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
-            Escreva as suas instruções em texto ou carregue as suas próprias fotos para gerar conteúdos visuais de nível profissional. Ferramentas totalmente otimizadas para o mercado angolano e internacional.
+            Escreva as suas instruções em texto ou carregue as suas próprias fotos para gerar conteúdos visuais de nível profissional. Ferramentas totalmente otimizadas para o mercado global.
           </BlurReveal>
 
           {/* Tab Navigation Bar (All 7 Tools) */}
