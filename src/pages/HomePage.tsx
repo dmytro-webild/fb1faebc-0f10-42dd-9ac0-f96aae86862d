@@ -63,7 +63,7 @@ export default function HomePage() {
               description: "Texto para imagem em alta resolução. Converta descrições em artes visuais e fotos hyper-realistas.",
               imageSrc: "https://img.b2bpic.net/free-photo/portrait-man-with-uv-paint_23-2148410146.jpg",
               imageAlt: "Portrait of man with uv paint",
-              href: "#studio",
+              href: "#studio-gerador-imagem",
               linkText: "Gerar Imagem"
             },
             {
@@ -71,7 +71,7 @@ export default function HomePage() {
               description: "Desenvolva conceitos de marca, símbolos vetoriais modernos e emblemas 3D corporativos.",
               imageSrc: "https://img.b2bpic.net/free-vector/house-home-apartment-logo-collection-vector-illustration_384344-1706.jpg",
               imageAlt: "House home apartment logo collection vector illustration",
-              href: "#studio",
+              href: "#studio-gerador-logo",
               linkText: "Criar Logótipo"
             },
             {
@@ -79,7 +79,7 @@ export default function HomePage() {
               description: "Monte cartazes de eventos, banners para redes sociais e anúncios para campanhas de marketing.",
               imageSrc: "https://img.b2bpic.net/free-psd/designer-template-design_23-2151802980.jpg",
               imageAlt: "Designer template design",
-              href: "#studio",
+              href: "#studio-design-publicitario",
               linkText: "Criar Anúncio"
             },
             {
@@ -87,7 +87,7 @@ export default function HomePage() {
               description: "Gere objetos 3D, composições holográficas e mockups de estúdio com iluminação realista.",
               imageSrc: "https://img.b2bpic.net/free-photo/aesthetic-background-with-abstract-sunset-projector-lamp_53876-103697.jpg",
               imageAlt: "Aesthetic background with abstract sunset projector lamp",
-              href: "#studio",
+              href: "#studio-arte-3d",
               linkText: "Renderizar 3D"
             },
             {
@@ -95,7 +95,7 @@ export default function HomePage() {
               description: "Crie capas marcantes para e-books, livros digitais, apresentações e embalagens de produtos.",
               imageSrc: "https://img.b2bpic.net/free-photo/graphic-2d-colorful-wallpaper-with-grainy-gradients_23-2151001668.jpg",
               imageAlt: "Graphic 2d colorful wallpaper with grainy gradients",
-              href: "#studio",
+              href: "#studio-gerador-capas",
               linkText: "Criar Capa"
             },
             {
@@ -103,7 +103,7 @@ export default function HomePage() {
               description: "Upscale para 4K, remoção automática de fundo, retoques de iluminação e mudança de estilos.",
               imageSrc: "https://img.b2bpic.net/free-photo/woman-photographers-photo-art-concept_23-2148565561.jpg",
               imageAlt: "Woman and photographers photo art concept",
-              href: "#studio",
+              href: "#studio-editor-imagem",
               linkText: "Editar Imagem"
             },
             {
@@ -111,7 +111,7 @@ export default function HomePage() {
               description: "Crie vídeos curtos cinemáticos, clips animados e motion graphics a partir de prompts de texto.",
               imageSrc: "https://img.b2bpic.net/free-photo/door-leading-magical-world_23-2151038207.jpg",
               imageAlt: "Door leading to magical world",
-              href: "#studio",
+              href: "#studio-gerador-video",
               linkText: "Gerar Vídeo"
             },
             {
@@ -119,7 +119,7 @@ export default function HomePage() {
               description: "Guarde as suas produções numa biblioteca pessoal e exporte em PNG, SVG, PDF e MP4.",
               imageSrc: "https://img.b2bpic.net/free-photo/tablet-near-camera-paper-biscuits-bowl-felt-pens_23-2148036866.jpg",
               imageAlt: "Tablet near camera, paper, biscuits in bowl and felt pens",
-              href: "#studio",
+              href: "#studio-pro",
               linkText: "Ver Galeria"
             }
           ]}
