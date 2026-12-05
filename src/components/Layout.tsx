@@ -74,10 +74,6 @@ export default function Layout() {
                 {
                   text: "Editor de Imagens",
                   href: "#studio-editor-imagem"
-                },
-                {
-                  text: "Gerador de Vídeos",
-                  href: "#studio-gerador-video"
                 }
               ]
             },

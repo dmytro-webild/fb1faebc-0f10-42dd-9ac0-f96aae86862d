@@ -57,7 +57,7 @@ const DEFAULT_ITEMS: Tier[] = [
     features: [
       "500 créditos mensais",
       "Resolução 4K Ultra HD",
-      "Editor de imagens & Vídeos AI",
+      "Editor de imagens 4K AI",
       "Uso comercial liberado",
       "Venda de créditos extra"
     ],
