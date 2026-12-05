@@ -34,7 +34,15 @@ import {
   Pipette,
   RotateCcw,
   Layers,
-  Sparkle
+  Sparkle,
+  Globe,
+  Gauge,
+  FlipHorizontal,
+  Shuffle,
+  ShieldCheck,
+  Command,
+  History,
+  Cpu
 } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -51,280 +59,406 @@ export type StudioTab =
 export interface PresetItem {
   id: string;
   prompt: string;
+  negativePrompt?: string;
   style: string;
   aspectRatio: string;
+  resolution?: string;
+  lighting?: string;
   imageSrc: string;
   videoSrc?: string;
   alt: string;
   tag: string;
-  resolution?: string;
   colors?: string[];
+  renderTime?: string;
+  cfgScale?: number;
+  seed?: number;
+  timestamp?: string;
 }
 
-const STORAGE_KEY = "pixora_ai_studio_gallery_v1";
+const STORAGE_KEY = "pixora_ai_studio_gallery_v2";
 
 const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
   "gerador-imagem": [
     {
       id: "img-1",
-      prompt: "Fotografia hyper-realista de um leão majestoso banhado em luzes neon futuristas na savana à noite",
+      prompt: "Fotografia hyper-realista de um leão majestoso banhado em luzes neon futuristas na savana à noite, 8K Ultra HD",
+      negativePrompt: "desfocado, baixa resolução, ruído, distorções",
       style: "Fotorrealista",
       aspectRatio: "1:1",
+      resolution: "8K Master",
+      lighting: "Neon Cyberpunk",
       imageSrc: "https://img.b2bpic.net/free-photo/neon-hologram-tiger_23-2151558685.jpg",
-      alt: "Neon hologram of tiger",
-      tag: "Imagem AI",
-      colors: ["#050B14", "#4FE895", "#38BDF8", "#F43F5E", "#A855F7"]
+      alt: "Neon hologram of tiger in dark hyper-realistic studio",
+      tag: "Imagem 8K",
+      colors: ["#050B14", "#4FE895", "#38BDF8", "#F43F5E", "#A855F7"],
+      renderTime: "0.38s",
+      cfgScale: 7.5,
+      seed: 8492041
     },
     {
       id: "img-2",
       prompt: "Paisagem surrealista de ilhas flutuantes com vegetação luminosa, rios de cristal e arquitetura quântica",
+      negativePrompt: "pouco detalhe, desfocado, marca d'água",
       style: "Cyberpunk Neon",
       aspectRatio: "16:9",
+      resolution: "4K Ultra",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/view-rock-formations-with-nature-landscape_23-2151723190.jpg",
-      alt: "View of rock formations with nature landscape",
+      alt: "View of rock formations with nature landscape and glowing crystals",
       tag: "Imagem AI",
-      colors: ["#020617", "#38BDF8", "#818CF8", "#C084FC", "#F472B6"]
+      colors: ["#020617", "#38BDF8", "#818CF8", "#C084FC", "#F472B6"],
+      renderTime: "0.42s",
+      cfgScale: 8.0,
+      seed: 1948201
     },
     {
       id: "img-3",
-      prompt: "Retrato cinemático de modelo elegante com maquilhagem dourada e iluminação de estúdio profissional",
+      prompt: "Retrato cinemático de modelo elegante com maquilhagem dourada e iluminação de estúdio profissional 85mm",
+      negativePrompt: "distorções faciais, iluminação fraca",
       style: "Estúdio de Moda",
       aspectRatio: "4:3",
+      resolution: "8K Master",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/side-view-woman-posing-with-gold-body-painting_23-2150466346.jpg",
-      alt: "Side view woman posing with gold body painting",
-      tag: "Imagem AI",
-      colors: ["#09090B", "#F59E0B", "#4FE895", "#06B6D4", "#EC4899"]
+      alt: "Side view woman posing with gold body painting in luxury setup",
+      tag: "Moda & Estúdio",
+      colors: ["#09090B", "#F59E0B", "#4FE895", "#06B6D4", "#EC4899"],
+      renderTime: "0.35s",
+      cfgScale: 7.0,
+      seed: 7392019
     }
   ],
   "gerador-logo": [
     {
       id: "logo-1",
       prompt: "Logótipo minimalista e geométrico para startup de energia renovável 'Solis Energy', linhas limpas em verde e ciano",
+      negativePrompt: "muitos detalhes, texto ilegível, sombras sujas",
       style: "Vetor Minimalista",
       aspectRatio: "1:1",
+      resolution: "4K Ultra",
+      lighting: "Luz Natural",
       imageSrc: "https://img.b2bpic.net/free-vector/ecology-concept-paper-style_23-2148427432.jpg",
-      alt: "Ecology concept in paper style",
-      tag: "Logótipo",
-      colors: ["#064E3B", "#10B981", "#34D399", "#06B6D4", "#F8FAFC"]
+      alt: "Ecology concept logo design in modern paper style",
+      tag: "Logótipo Vetor",
+      colors: ["#064E3B", "#10B981", "#34D399", "#06B6D4", "#F8FAFC"],
+      renderTime: "0.29s",
+      cfgScale: 9.0,
+      seed: 5820193
     },
     {
       id: "logo-2",
       prompt: "Emblema 3D futurista para estúdio de inovação tecnológica com acabamento em crómio, titânio e vidro fosco",
+      negativePrompt: "textura fosca simples, baixa qualidade",
       style: "Emblema 3D",
       aspectRatio: "1:1",
+      resolution: "8K Master",
+      lighting: "Neon Cyberpunk",
       imageSrc: "https://img.b2bpic.net/free-psd/sale-object-3d-render-isolated-illustration_47987-27692.jpg",
-      alt: "Sale Object 3d Render Isolated Illustration",
+      alt: "Sale Object 3d Render Isolated Illustration premium chrome emblem",
       tag: "Logótipo 3D",
-      colors: ["#0F172A", "#64748B", "#94A3B8", "#E2E8F0", "#38BDF8"]
+      colors: ["#0F172A", "#64748B", "#94A3B8", "#E2E8F0", "#38BDF8"],
+      renderTime: "0.44s",
+      cfgScale: 8.5,
+      seed: 3910294
     },
     {
       id: "logo-3",
-      prompt: "Símbolo vetorial premium para marca de café gourmet africano com grão de café estilizado e folha dourada",
+      prompt: "Símbolo vetorial premium para marca de café gourmet com grão de café estilizado e folha dourada",
+      negativePrompt: "desenho infantil, linhas grossas",
       style: "Monograma Elegante",
       aspectRatio: "1:1",
+      resolution: "4K Ultra",
+      lighting: "Pôr do Sol",
       imageSrc: "https://img.b2bpic.net/free-vector/gold-frame-wedding-monogram-logo-templates-collection_384344-1907.jpg",
-      alt: "Gold frame Wedding monogram logo templates collection",
-      tag: "Logótipo",
-      colors: ["#451A03", "#D97706", "#F59E0B", "#FCD34D", "#FFFFFF"]
+      alt: "Gold frame monogram logo template high end vector",
+      tag: "Monograma",
+      colors: ["#451A03", "#D97706", "#F59E0B", "#FCD34D", "#FFFFFF"],
+      renderTime: "0.31s",
+      cfgScale: 8.0,
+      seed: 4920194
     }
   ],
   "design-publicitario": [
     {
       id: "pub-1",
       prompt: "Cartaz publicitário de grande impacto para festival de música com tipografia audaz e efeito de luz neon",
+      negativePrompt: "poluição visual, texto cortado",
       style: "Cartaz de Evento",
       aspectRatio: "9:16",
+      resolution: "8K Master",
+      lighting: "Neon Cyberpunk",
       imageSrc: "https://img.b2bpic.net/free-psd/y2k-fest-poster_23-2152006888.jpg",
-      alt: "Y2k fest poster",
-      tag: "Publicidade",
-      colors: ["#0D0221", "#FF007F", "#00F0FF", "#7F00FF", "#FFFFFF"]
+      alt: "Y2k fest poster bold typography event banner",
+      tag: "Publicidade Eventos",
+      colors: ["#0D0221", "#FF007F", "#00F0FF", "#7F00FF", "#FFFFFF"],
+      renderTime: "0.48s",
+      cfgScale: 7.5,
+      seed: 9204918
     },
     {
       id: "pub-2",
       prompt: "Banner promocional de e-commerce para lançamento de smartphone dobrável premium com profundidade 3D",
+      negativePrompt: "reflexo excessivo, fundo confuso",
       style: "Banner E-commerce",
       aspectRatio: "16:9",
+      resolution: "4K Ultra",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg?_wi=1",
-      alt: "ecommerce banner advertisement premium foldable smartphone product mockup 3d",
-      tag: "Publicidade",
-      colors: ["#0F172A", "#3B82F6", "#60A5FA", "#93C5FD", "#F8FAFC"]
+      alt: "Ecommerce banner advertisement premium foldable smartphone product mockup 3d",
+      tag: "Banner 3D",
+      colors: ["#0F172A", "#3B82F6", "#60A5FA", "#93C5FD", "#F8FAFC"],
+      renderTime: "0.40s",
+      cfgScale: 8.0,
+      seed: 1093847
     },
     {
       id: "pub-3",
       prompt: "Anúncio para redes sociais de agência imobiliária de luxo apresentando vila moderna em ilha tropical",
+      negativePrompt: "arquitetura antiga, cores baças",
       style: "Anúncio Social Media",
       aspectRatio: "1:1",
+      resolution: "4K Ultra",
+      lighting: "Pôr do Sol",
       imageSrc: "https://img.b2bpic.net/free-photo/luxurious-villa-with-modern-architectural-design_23-2151694053.jpg",
-      alt: "Luxurious villa with modern architectural design",
-      tag: "Publicidade",
-      colors: ["#0C4A6E", "#0284C7", "#38BDF8", "#F59E0B", "#FFFFFF"]
+      alt: "Luxurious villa with modern architectural design advertisement",
+      tag: "Imobiliária Luxo",
+      colors: ["#0C4A6E", "#0284C7", "#38BDF8", "#F59E0B", "#FFFFFF"],
+      renderTime: "0.36s",
+      cfgScale: 7.0,
+      seed: 6729104
     }
   ],
   "arte-3d": [
     {
       id: "3d-1",
       prompt: "Render 3D de esfera holográfica com reflexos quânticos e partículas cintilantes em ambiente de laboratório escuro",
+      negativePrompt: "texturas lisas sem detalhe, ruído digital",
       style: "Arte Tridimensional",
       aspectRatio: "1:1",
+      resolution: "8K Master",
+      lighting: "Luz Dramática",
       imageSrc: "https://img.b2bpic.net/free-photo/abstract-background-with-light-purple-blue-sphere_23-2148235897.jpg",
-      alt: "Abstract background with light purple and blue sphere",
-      tag: "Arte 3D",
-      colors: ["#030712", "#4FE895", "#06B6D4", "#3B82F6", "#8B5CF6"]
+      alt: "Abstract background with light purple and blue holographic 3D sphere",
+      tag: "Arte 3D Render",
+      colors: ["#030712", "#4FE895", "#06B6D4", "#3B82F6", "#8B5CF6"],
+      renderTime: "0.52s",
+      cfgScale: 8.5,
+      seed: 9812034
     },
     {
       id: "3d-2",
       prompt: "Composição 3D surrealista de líquido ferromagnético metálico suspenso com iluminação dramática de estúdio",
+      negativePrompt: "iluminação baça, reflexo fosco",
       style: "Mockup de Estúdio",
       aspectRatio: "16:9",
+      resolution: "8K Master",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/abstract-formed-by-color-dissolving-water_1112-1927.jpg",
-      alt: "abstract formed by color dissolving in water",
-      tag: "Arte 3D",
-      colors: ["#052E16", "#15803D", "#4FE895", "#A7F3D0", "#FFFFFF"]
+      alt: "Abstract formed by color dissolving in water futuristic liquid sculpture 3D",
+      tag: "Escultura 3D",
+      colors: ["#052E16", "#15803D", "#4FE895", "#A7F3D0", "#FFFFFF"],
+      renderTime: "0.49s",
+      cfgScale: 8.0,
+      seed: 2840192
     }
   ],
   "gerador-capas": [
     {
       id: "capa-1",
-      prompt: "Capa de e-book inovadora sobre Inteligência Artificial, economia digital e transformação tecnológica em África",
+      prompt: "Capa de e-book inovadora sobre Inteligência Artificial, economia digital e transformação tecnológica global",
+      negativePrompt: "estilo ultrapassado, texto desfocado",
       style: "Capa E-book",
       aspectRatio: "4:3",
+      resolution: "4K Ultra",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/futurism-perspective-digital-nomads-lifestyle_23-2151252481.jpg",
-      alt: "Futurism perspective of digital nomads lifestyle",
-      tag: "Capa E-book",
-      colors: ["#0F172A", "#1E293B", "#38BDF8", "#4FE895", "#F8FAFC"]
+      alt: "Futurism perspective of digital nomads lifestyle e-book cover design",
+      tag: "Capa E-Book",
+      colors: ["#0F172A", "#1E293B", "#38BDF8", "#4FE895", "#F8FAFC"],
+      renderTime: "0.33s",
+      cfgScale: 7.5,
+      seed: 4810293
     },
     {
       id: "capa-2",
       prompt: "Capa de álbum musical com iluminação neon cyberpunk, tons violeta e tipografia futurista",
+      negativePrompt: "imagem pixelizada, cores desbotadas",
       style: "Capa de Álbum",
       aspectRatio: "1:1",
+      resolution: "8K Master",
+      lighting: "Neon Cyberpunk",
       imageSrc: "https://img.b2bpic.net/free-photo/bright-lion-studio_23-2150852523.jpg?_wi=2",
-      alt: "music album cover cyberpunk neon lighting violet aesthetic futuristic typography",
+      alt: "Music album cover cyberpunk neon lighting violet aesthetic futuristic typography",
       tag: "Capa de Álbum",
-      colors: ["#2E1065", "#7E22CE", "#C084FC", "#F472B6", "#06B6D4"]
+      colors: ["#2E1065", "#7E22CE", "#C084FC", "#F472B6", "#06B6D4"],
+      renderTime: "0.41s",
+      cfgScale: 8.0,
+      seed: 8392019
     }
   ],
   "editor-imagem": [
     {
       id: "edit-1",
       prompt: "Upscale 4K Ultra HD com nitidez extrema, correção de iluminação de estúdio e remoção de ruído",
+      negativePrompt: "ruído, bordas suaves",
       style: "Upscale 4K & Retoque",
       aspectRatio: "16:9",
+      resolution: "8K Master",
+      lighting: "Luz de Estúdio",
       imageSrc: "https://img.b2bpic.net/free-photo/glamour-female-model-with-short-brown-hair-black-dress-posing-near-light-wall_613910-7036.jpg",
-      alt: "Glamour female model with short brown hair in black dress posing near light wall.",
+      alt: "Glamour female model with short brown hair in black dress posing near light wall upscale 4K edit",
       tag: "Edição 4K",
-      colors: ["#18181B", "#27272A", "#A1A1AA", "#F43F5E", "#FFFFFF"]
+      colors: ["#18181B", "#27272A", "#A1A1AA", "#F43F5E", "#FFFFFF"],
+      renderTime: "0.27s",
+      cfgScale: 6.5,
+      seed: 1940294
     },
     {
       id: "edit-2",
       prompt: "Remoção de fundo com recorte cirúrgico de cabelo e substituição por ambiente de estúdio moderno com luz suave",
+      negativePrompt: "recorte imperfeito, resíduos de fundo",
       style: "Remover Fundo AI",
       aspectRatio: "1:1",
+      resolution: "4K Ultra",
+      lighting: "Luz Natural",
       imageSrc: "https://img.b2bpic.net/free-photo/half-naked-model-white-trousers-stands-before-white-wall-studio_8353-5480.jpg",
-      alt: "Half-naked model in white trousers stands before a white wall in the studio",
-      tag: "Edição AI",
-      colors: ["#0F172A", "#38BDF8", "#818CF8", "#F472B6", "#FFFFFF"]
+      alt: "Half-naked model in white trousers stands before a white wall in studio transparent background cut",
+      tag: "Recorte AI",
+      colors: ["#0F172A", "#38BDF8", "#818CF8", "#F472B6", "#FFFFFF"],
+      renderTime: "0.30s",
+      cfgScale: 7.0,
+      seed: 5019283
     }
   ],
   "gerador-video": [
     {
       id: "vid-1",
       prompt: "Vídeo cinemático em movimento lento de cidade futurista iluminada à noite sob chuva neon 8K",
+      negativePrompt: "flicker, baixa taxa de quadros, borrão",
       style: "Cinemático AI",
       aspectRatio: "16:9",
+      resolution: "8K Master",
+      lighting: "Neon Cyberpunk",
       imageSrc: "https://img.b2bpic.net/free-photo/city-night-view_1417-1618.jpg",
       videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
-      alt: "Animação de vídeo cinemático de cidade futurista",
-      tag: "Vídeo AI",
-      colors: ["#030712", "#0284C7", "#38BDF8", "#F43F5E", "#A855F7"]
+      alt: "Animação de vídeo cinemático de cidade futurista 60fps",
+      tag: "Vídeo AI MP4",
+      colors: ["#030712", "#0284C7", "#38BDF8", "#F43F5E", "#A855F7"],
+      renderTime: "1.42s",
+      cfgScale: 8.5,
+      seed: 9482019
     },
     {
       id: "vid-2",
       prompt: "Animação 3D fluida de partículas de luz em rotação suave e transformação holográfica",
+      negativePrompt: "saltos na animação, artefactos",
       style: "Animação 3D Loop",
       aspectRatio: "1:1",
+      resolution: "4K Ultra",
+      lighting: "Luz Dramática",
       imageSrc: "https://img.b2bpic.net/free-photo/abstract-smooth-elegant-blue-background_1017-46759.jpg",
       videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4#_wi=2",
-      alt: "Animação 3D de partículas de luz em loop",
-      tag: "Vídeo AI",
-      colors: ["#451A03", "#B45309", "#F59E0B", "#FCD34D", "#FFFFFF"]
+      alt: "Animação 3D de partículas de luz em loop 4K",
+      tag: "Vídeo Loop 3D",
+      colors: ["#451A03", "#B45309", "#F59E0B", "#FCD34D", "#FFFFFF"],
+      renderTime: "1.18s",
+      cfgScale: 8.0,
+      seed: 7392018
     }
   ]
 };
 
 const SUGGESTIONS: Record<StudioTab, string[]> = {
   "gerador-imagem": [
-    "Retrato de astronauta em estilo pintura a óleo cinemática com cores vibrantes",
-    "Carro desportivo futurista a percorrer avenida cyberpunk à chuva",
-    "Ilustração minimalista de arquitetura moderna sob luz do pôr do sol"
+    "Retrato de astronauta em estilo pintura a óleo cinemática com iluminação de estúdio 8K",
+    "Carro desportivo futurista a percorrer avenida cyberpunk à chuva sob luzes neon",
+    "Ilustração minimalista de arquitetura moderna sob luz do pôr do sol em resolução 4K"
   ],
   "gerador-logo": [
-    "Monograma minimalista com as letras 'P' e 'X' interligadas em gradiente dourado",
-    "Logótipo de marca de café gourmet com símbolo folha e grão estilizado",
-    "Mascote 3D amigável de robô para agência de automação e tecnologia"
+    "Monograma minimalista com as letras 'P' e 'X' interligadas em gradiente dourado e ciano",
+    "Logótipo de marca de café gourmet com símbolo folha e grão estilizado em vetor",
+    "Mascote 3D amigável de robô para agência de automação e tecnologia com acabamento cromado"
   ],
   "design-publicitario": [
-    "Banner para campanha de moda urbana com tipografia audaz e fundo vibrante",
-    "Anúncio para redes sociais de agência imobiliária de luxo",
+    "Banner para campanha de moda urbana com tipografia audaz e fundo vibrante em 8K",
+    "Anúncio para redes sociais de agência imobiliária de luxo com mansão futurista",
     "Cartaz para conferência internacional de inovação e inteligência artificial"
   ],
   "arte-3d": [
     "Mockup 3D de garrafa de perfume em pedestal de mármore preto com luz dramática",
-    "Composição geométrica 3D com texturas metálicas, vidro fosco e néon",
-    "Escultura abstrata holográfica flutuante em espaço de galeria moderna"
+    "Composição geométrica 3D com texturas metálicas, vidro fosco e néon holográfico",
+    "Escultura abstrata holográfica flutuante em espaço de galeria moderna em Octane Engine"
   ],
   "gerador-capas": [
-    "Capa de e-book sobre 'O Poder do Marketing Digital Global'",
-    "Capa de livro de ficção científica com órbita planetária e portais de luz",
-    "Design de capa de produto digital para curso online de design 3D"
+    "Capa de e-book sobre 'O Poder do Marketing Digital Global e Inteligência Artificial'",
+    "Capa de livro de ficção científica com órbita planetária e portais de luz azul",
+    "Design de capa de produto digital para curso online de design 3D e renderização"
   ],
   "editor-imagem": [
-    "Aumentar resolução para 4K Ultra HD e realçar nitidez dos olhos e pele",
-    "Remover fundo mantendo detalhes de transparência e substituir por estúdio",
-    "Transformar foto diurna em cena noturna iluminada por luzes de neon"
+    "Aumentar resolução para 4K Ultra HD e realçar nitidez dos olhos e pele com retoque AI",
+    "Remover fundo mantendo detalhes de transparência e substituir por estúdio com softbox",
+    "Transformar foto diurna em cena noturna iluminada por luzes de neon e reflexos na água"
   ],
   "gerador-video": [
-    "Vídeo de 5s com zoom suave em paisagem de dunas de areia ao anoitecer",
-    "Animação em loop de logo 3D giratório com reflexos metálicos e brilho",
-    "Travelling cinemático por interior de galeria de arte contemporânea"
+    "Vídeo de 5s com zoom suave em paisagem de dunas de areia ao anoitecer em 60fps",
+    "Animação em loop de logo 3D giratório com reflexos metálicos e brilho holográfico",
+    "Travelling cinemático por interior de galeria de arte contemporânea com iluminação suave"
   ]
 };
 
-const PROMPT_MODIFIERS = [
-  "+ 8K Ultra HD",
-  "+ Octane Render",
-  "+ Iluminação de Estúdio",
-  "+ Cyberpunk Neon",
-  "+ Vetor Minimalista",
-  "+ Capa Editorial",
-  "+ Fundo Transparente",
-  "+ Motion 60fps"
+const PROMPT_TAG_CATEGORIES = [
+  {
+    category: "Estilo Artístico",
+    tags: ["+ 8K Ultra HD", "+ Octane Render 3D", "+ Cyberpunk Neon", "+ Vetor Minimalista", "+ Fotorrealismo 85mm", "+ Capa Editorial"]
+  },
+  {
+    category: "Iluminação",
+    tags: ["+ Luz de Estúdio", "+ Softbox Volumétrica", "+ Pôr do Sol Dourado", "+ Neon RGB", "+ Luz Dramática", "+ Raio-X Holográfico"]
+  },
+  {
+    category: "Detalhes & Textura",
+    tags: ["+ Textura Mármore", "+ Vidro Fosco", "+ Folha Dourada", "+ Crómio Líquido", "+ Fundo Transparente", "+ Motion 60fps"]
+  }
 ];
 
 const FILTER_PRESETS = [
-  { name: "Original", brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0 },
-  { name: "Vibrante AI", brightness: 110, contrast: 115, saturate: 140, hueRotate: 0, blur: 0 },
-  { name: "Preto & Branco", brightness: 105, contrast: 125, saturate: 0, hueRotate: 0, blur: 0 },
-  { name: "Cinema Warm", brightness: 100, contrast: 110, saturate: 110, hueRotate: 15, blur: 0 },
-  { name: "Cyber Neon", brightness: 115, contrast: 130, saturate: 160, hueRotate: 280, blur: 0 },
-  { name: "Suave / Soft", brightness: 105, contrast: 90, saturate: 95, hueRotate: 0, blur: 0.5 },
-  { name: "Ultra Sharp 4K", brightness: 105, contrast: 120, saturate: 115, hueRotate: 0, blur: 0 }
+  { name: "Original", brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, blur: 0, sepia: 0 },
+  { name: "Vibrante AI", brightness: 110, contrast: 115, saturate: 140, hueRotate: 0, blur: 0, sepia: 0 },
+  { name: "Preto & Branco", brightness: 105, contrast: 130, saturate: 0, hueRotate: 0, blur: 0, sepia: 0 },
+  { name: "Cinema Gold", brightness: 100, contrast: 110, saturate: 115, hueRotate: 15, blur: 0, sepia: 20 },
+  { name: "Cyber Neon", brightness: 115, contrast: 130, saturate: 165, hueRotate: 280, blur: 0, sepia: 0 },
+  { name: "Retro Vintage", brightness: 105, contrast: 95, saturate: 110, hueRotate: 340, blur: 0, sepia: 40 },
+  { name: "Ultra Sharp 4K", brightness: 105, contrast: 125, saturate: 110, hueRotate: 0, blur: 0, sepia: 0 },
+  { name: "Soft Studio Glow", brightness: 108, contrast: 92, saturate: 95, hueRotate: 0, blur: 0.4, sepia: 5 }
 ];
 
 export default function DesignStudio() {
   const [activeTab, setActiveTab] = useState<StudioTab>("gerador-imagem");
   const [prompt, setPrompt] = useState(SUGGESTIONS["gerador-imagem"][0]);
-  const [negativePrompt, setNegativePrompt] = useState("desfocado, baixa resolução, ruído, distorções");
+  const [negativePrompt, setNegativePrompt] = useState("desfocado, baixa resolução, ruído, distorções, marca d'água");
   const [selectedStyle, setSelectedStyle] = useState("Fotorrealista");
   const [selectedRatio, setSelectedRatio] = useState("1:1");
-  const [selectedRes, setSelectedRes] = useState("4K Ultra");
+  const [selectedRes, setSelectedRes] = useState("8K Master");
   const [selectedLighting, setSelectedLighting] = useState("Luz de Estúdio");
   const [exportFormat, setExportFormat] = useState("PNG");
-  
+  const [exportDpi, setExportDpi] = useState("300 DPI (Impressão)");
+
+  // Advanced Engine Controls
+  const [cfgScale, setCfgScale] = useState(7.5);
+  const [samplerSteps, setSamplerSteps] = useState(50);
+  const [seed, setSeed] = useState(() => Math.floor(Math.random() * 9000000) + 1000000);
+  const [isSeedRandom, setIsSeedRandom] = useState(true);
+
+  // Global Server Mesh Status
+  const [selectedRegion, setSelectedRegion] = useState("Global Mesh (Automático)");
+  const [serverLatency, setServerLatency] = useState("14ms");
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [genStepIndex, setGenStepIndex] = useState(0);
 
   const [currentResult, setCurrentResult] = useState<PresetItem>(TOOL_PRESETS["gerador-imagem"][0]);
+  
+  // History and Saved Gallery
   const [savedGallery, setSavedGallery] = useState<PresetItem[]>(() => {
     if (typeof window !== "undefined") {
       try {
@@ -344,15 +478,24 @@ export default function DesignStudio() {
     ];
   });
 
+  const [generationHistory, setGenerationHistory] = useState<PresetItem[]>([
+    TOOL_PRESETS["gerador-imagem"][0],
+    TOOL_PRESETS["gerador-logo"][0],
+    TOOL_PRESETS["design-publicitario"][0],
+    TOOL_PRESETS["arte-3d"][0]
+  ]);
+
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [customImageUpload, setCustomImageUpload] = useState<string | null>(null);
 
   // Live Canvas View Controls
   const [zoomLevel, setZoomLevel] = useState(100);
   const [showGrid, setShowGrid] = useState(false);
   const [showWatermark, setShowWatermark] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
 
   // Live Image Filter State
   const [brightness, setBrightness] = useState(100);
@@ -360,13 +503,13 @@ export default function DesignStudio() {
   const [saturate, setSaturate] = useState(100);
   const [hueRotate, setHueRotate] = useState(0);
   const [blur, setBlur] = useState(0);
+  const [sepia, setSepia] = useState(0);
   const [activeFilterName, setActiveFilterName] = useState("Original");
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     try {
-      localStorage.getItem(STORAGE_KEY);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(savedGallery));
     } catch {
       // ignore
@@ -379,17 +522,16 @@ export default function DesignStudio() {
   }, []);
 
   const steps = [
-    `A analisar o prompt do utilizador: "${(prompt || "").slice(0, 32)}${(prompt || "").length > 32 ? "..." : ""}"`,
-    `A interpretar especificações visuais para ${selectedStyle} (${selectedRatio})...`,
-    `A sintetizar ${activeTab === "gerador-logo" ? "logótipo exclusivo" : activeTab === "design-publicitario" ? "cartaz publicitário" : activeTab === "arte-3d" ? "modelo 3D" : activeTab === "gerador-capas" ? "capa personalizada" : "design personalizado"}...`,
-    `A aplicar acabamento com iluminação (${selectedLighting}) e qualidade (${selectedRes})...`
+    `A interpretar prompt de utilizador: "${(prompt || "").slice(0, 36)}${(prompt || "").length > 36 ? "..." : ""}"`,
+    `A otimizar parâmetros no servidor neural [${selectedRegion}] (${selectedRes})...`,
+    `A sintetizar ${activeTab === "gerador-logo" ? "emblema vetorial 3D" : activeTab === "design-publicitario" ? "arte publicitária" : activeTab === "arte-3d" ? "modelo holográfico 3D" : activeTab === "gerador-capas" ? "capa de alta definição" : activeTab === "gerador-video" ? "clip cinemático MP4" : "imagem 8K Master"}...`,
+    `A aplicar acabamento com iluminação (${selectedLighting}) e pós-processamento (${samplerSteps} steps, CFG ${cfgScale})...`
   ];
 
   const generateImageSrcFromPrompt = useCallback((_userPrompt: string, _style: string, tab: StudioTab, customUpload: string | null): string => {
     if (customUpload && tab === "editor-imagem") {
       return customUpload;
     }
-
     return `https://img.b2bpic.net/free-photo/close-up-person-using-computer-make-use-text-video-with-ai_482257-119684.jpg`;
   }, []);
 
@@ -401,7 +543,7 @@ export default function DesignStudio() {
     if (text.includes("neon") || text.includes("cyber") || text.includes("elétr") || text.includes("luzes")) {
       return ["#0D0221", "#FF007F", "#00F0FF", "#7F00FF", "#38BDF8"];
     }
-    if (text.includes("verde") || text.includes("ecolog") || text.includes("solis") || text.includes("renov") || text.includes("florest")) {
+    if (text.includes("verde") || text.includes("ecolog") || text.includes("solis") || text.includes("renov")) {
       return ["#064E3B", "#10B981", "#34D399", "#06B6D4", "#F8FAFC"];
     }
     if (text.includes("3d") || text.includes("hologr") || text.includes("quântic") || text.includes("esfera")) {
@@ -420,6 +562,7 @@ export default function DesignStudio() {
     setSaturate(preset.saturate);
     setHueRotate(preset.hueRotate);
     setBlur(preset.blur);
+    setSepia(preset.sepia || 0);
   }, []);
 
   const resetFilters = useCallback(() => {
@@ -427,6 +570,7 @@ export default function DesignStudio() {
     setZoomLevel(100);
     setShowGrid(false);
     setShowWatermark(false);
+    setIsFlipped(false);
   }, [applyFilterPreset]);
 
   const handleTabChange = useCallback((tab: StudioTab) => {
@@ -436,11 +580,71 @@ export default function DesignStudio() {
     if (presets && presets.length > 0) {
       setCurrentResult(presets[0]);
       setSelectedStyle(presets[0].style);
+      if (presets[0].negativePrompt) setNegativePrompt(presets[0].negativePrompt);
     }
     resetFilters();
   }, [resetFilters]);
 
-  // Sync with Hash Navigation
+  const handleGenerate = useCallback(() => {
+    if (isGenerating) return;
+    const currentPromptText = prompt.trim() || SUGGESTIONS[activeTab][0];
+    const nextSeed = isSeedRandom ? Math.floor(Math.random() * 9000000) + 1000000 : seed;
+
+    setIsGenerating(true);
+    setGenStepIndex(0);
+
+    const interval = setInterval(() => {
+      setGenStepIndex((prev) => {
+        if (prev >= steps.length - 1) {
+          clearInterval(interval);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 420);
+
+    setTimeout(() => {
+      setIsGenerating(false);
+
+      const newImageSrc = generateImageSrcFromPrompt(currentPromptText, selectedStyle, activeTab, customImageUpload);
+      const generatedColors = generateColorsFromPrompt(currentPromptText, selectedStyle);
+
+      const tabTagMap: Record<StudioTab, string> = {
+        "gerador-imagem": "Imagem 8K",
+        "gerador-logo": selectedStyle.includes("3D") ? "Logótipo 3D" : "Logótipo Vetor",
+        "design-publicitario": "Publicidade",
+        "arte-3d": "Arte 3D",
+        "gerador-capas": "Capa",
+        "editor-imagem": "Edição AI",
+        "gerador-video": "Vídeo MP4"
+      };
+
+      const newGenItem: PresetItem = {
+        id: `gen-${Date.now()}`,
+        prompt: currentPromptText,
+        negativePrompt,
+        style: selectedStyle,
+        aspectRatio: selectedRatio,
+        resolution: selectedRes,
+        lighting: selectedLighting,
+        imageSrc: newImageSrc,
+        videoSrc: activeTab === "gerador-video" ? (currentResult.videoSrc || "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4") : undefined,
+        alt: `Design personalizado gerado por PIXORA AI: ${currentPromptText}`,
+        tag: tabTagMap[activeTab] || "Design AI",
+        colors: generatedColors,
+        renderTime: activeTab === "gerador-video" ? "1.24s" : "0.36s",
+        cfgScale,
+        seed: nextSeed,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      setCurrentResult(newGenItem);
+      setGenerationHistory((prev) => [newGenItem, ...prev.slice(0, 15)]);
+      showToast("🎉 Novo design sintetizado em alta performance!");
+    }, 1700);
+  }, [isGenerating, prompt, activeTab, isSeedRandom, seed, steps.length, generateImageSrcFromPrompt, selectedStyle, customImageUpload, generateColorsFromPrompt, negativePrompt, selectedRatio, selectedRes, selectedLighting, currentResult.videoSrc, cfgScale, showToast]);
+
+  // Sync with Hash Navigation & Hotkeys
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.toLowerCase();
@@ -484,16 +688,38 @@ export default function DesignStudio() {
     return () => window.removeEventListener("hashchange", handleHash);
   }, [handleTabChange]);
 
+  // Global Keyboard Shortcuts (Ctrl+Enter to generate, Esc to close modals)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        handleGenerate();
+      } else if (e.key === "Escape") {
+        if (isModalOpen) setIsModalOpen(false);
+        if (isShortcutsOpen) setIsShortcutsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [handleGenerate, isModalOpen, isShortcutsOpen]);
+
   const handleEnhancePrompt = () => {
     if (!prompt.trim()) return;
     const enhancements = [
       ", masterclass 8K, iluminação de estúdio volumétrica, texturas ultra-detalhadas, composição cinematográfica perfeccionista",
-      ", renderizado em Octane Engine 3D, reflexos realistas de crómio e vidro, profundidade de campo dramática",
-      ", vetor minimalista elegante, proporções áureas, acabamento fosco e paleta cromática sofisticada"
+      ", renderizado em Octane Engine 3D, reflexos realistas de crómio e vidro, profundidade de campo dramática 85mm",
+      ", vetor minimalista elegante, proporções áureas, acabamento fosco e paleta cromática de alto impacto"
     ];
     const picked = enhancements[Math.floor(Math.random() * enhancements.length)];
     setPrompt((prev) => prev.trim() + picked);
-    showToast("✨ Prompt aprimorado com inteligência artificial!");
+    showToast("✨ Prompt otimizado com Inteligência Artificial Neural!");
+  };
+
+  const handleRandomizePrompt = () => {
+    const currentList = SUGGESTIONS[activeTab];
+    const picked = currentList[Math.floor(Math.random() * currentList.length)];
+    setPrompt(picked);
+    showToast("🎲 Prompt aleatório carregado com sucesso!");
   };
 
   const appendModifierTag = (tag: string) => {
@@ -512,83 +738,36 @@ export default function DesignStudio() {
       setCustomImageUpload(dataUrl);
       const customItem: PresetItem = {
         id: `upload-${Date.now()}`,
-        prompt: `Imagem carregada pelo utilizador: ${file.name}`,
+        prompt: `Ficheiro carregado: ${file.name}`,
         style: "Foto Própria",
         aspectRatio: "Personalizado",
+        resolution: "Original",
         imageSrc: dataUrl,
         alt: file.name,
         tag: "Upload Próprio",
-        colors: ["#1E293B", "#38BDF8", "#4FE895", "#F59E0B", "#FFFFFF"]
+        colors: ["#1E293B", "#38BDF8", "#4FE895", "#F59E0B", "#FFFFFF"],
+        renderTime: "Instantâneo",
+        cfgScale: 7.0,
+        seed: 1000000
       };
       setCurrentResult(customItem);
-      showToast("📷 Imagem carregada com sucesso no Editor!");
+      showToast("📷 Imagem importada para o canvas com sucesso!");
     };
     reader.readAsDataURL(file);
   };
 
-  const handleGenerate = () => {
-    if (isGenerating) return;
-    const currentPromptText = prompt.trim() || SUGGESTIONS[activeTab][0];
-
-    setIsGenerating(true);
-    setGenStepIndex(0);
-
-    const interval = setInterval(() => {
-      setGenStepIndex((prev) => {
-        if (prev >= steps.length - 1) {
-          clearInterval(interval);
-          return prev;
-        }
-        return prev + 1;
-      });
-    }, 450);
-
-    setTimeout(() => {
-      setIsGenerating(false);
-
-      const newImageSrc = generateImageSrcFromPrompt(currentPromptText, selectedStyle, activeTab, customImageUpload);
-      const generatedColors = generateColorsFromPrompt(currentPromptText, selectedStyle);
-
-      const tabTagMap: Record<StudioTab, string> = {
-        "gerador-imagem": "Imagem AI",
-        "gerador-logo": selectedStyle.includes("3D") ? "Logótipo 3D" : "Logótipo",
-        "design-publicitario": "Publicidade",
-        "arte-3d": "Arte 3D",
-        "gerador-capas": "Capa",
-        "editor-imagem": "Edição AI",
-        "gerador-video": "Vídeo AI"
-      };
-
-      const newGenItem: PresetItem = {
-        id: `gen-${Date.now()}`,
-        prompt: currentPromptText,
-        style: selectedStyle,
-        aspectRatio: selectedRatio,
-        resolution: selectedRes,
-        imageSrc: newImageSrc,
-        videoSrc: activeTab === "gerador-video" ? (currentResult.videoSrc || "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4") : undefined,
-        alt: `Design personalizado criado a partir do prompt: ${currentPromptText}`,
-        tag: tabTagMap[activeTab] || "Design AI",
-        colors: generatedColors
-      };
-
-      setCurrentResult(newGenItem);
-      showToast("🎉 Design gerado com base na sua descrição textual!");
-    }, 1800);
-  };
-
   const handleSaveToGallery = () => {
     if (savedGallery.some((item) => item.id === currentResult.id || (item.prompt === currentResult.prompt && item.imageSrc === currentResult.imageSrc))) {
-      showToast("ℹ️ Esta criação já se encontra na sua Galeria Pessoal.");
+      showToast("ℹ️ Esta criação já se encontra guardada na sua Galeria.");
       return;
     }
     setSavedGallery([currentResult, ...savedGallery]);
-    showToast("✓ Ficheiro guardado com sucesso na Galeria!");
+    showToast("✓ Design guardado com sucesso na Galeria!");
   };
 
   const handleRemoveFromGallery = (id: string) => {
     setSavedGallery(savedGallery.filter((item) => item.id !== id));
-    showToast("🗑️ Item removido da Galeria Pessoal.");
+    showToast("🗑️ Item removido da Galeria.");
   };
 
   const handleCopyPrompt = () => {
@@ -612,7 +791,7 @@ export default function DesignStudio() {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast("📥 Transferência do vídeo iniciada!");
+      showToast("📥 Transferência do vídeo MP4 iniciada!");
       return;
     }
 
@@ -621,17 +800,23 @@ export default function DesignStudio() {
     img.src = currentResult.imageSrc;
     img.onload = () => {
       const canvas = canvasRef.current || document.createElement("canvas");
-      canvas.width = img.naturalWidth || 1024;
-      canvas.height = img.naturalHeight || 1024;
+      canvas.width = img.naturalWidth || 1920;
+      canvas.height = img.naturalHeight || 1080;
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px)`;
+        ctx.save();
+        if (isFlipped) {
+          ctx.translate(canvas.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px) sepia(${sepia}%)`;
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
         
         if (showWatermark) {
-          ctx.font = "bold 24px monospace";
-          ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-          ctx.fillText("PIXORA PRO 8K", canvas.width - 220, canvas.height - 30);
+          ctx.font = "bold 28px monospace";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+          ctx.fillText("PIXORA AI 8K MASTER", canvas.width - 280, canvas.height - 35);
         }
 
         try {
@@ -643,23 +828,23 @@ export default function DesignStudio() {
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast(`📥 Ficheiro descarregado em formato ${exportFormat}!`);
+          showToast(`📥 Ficheiro exportado (${exportFormat} - ${exportDpi})!`);
         } catch {
           window.open(currentResult.imageSrc, "_blank");
-          showToast("📥 A abrir imagem original em nova janela!");
+          showToast("📥 A abrir imagem original em alta resolução!");
         }
       }
     };
     img.onerror = () => {
       window.open(currentResult.imageSrc, "_blank");
-      showToast("📥 A abrir imagem original para download!");
+      showToast("📥 A abrir imagem original para transferência!");
     };
   };
 
   const getMediaFilterStyle = () => {
     return {
-      filter: `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px)`,
-      transform: `scale(${zoomLevel / 100})`,
+      filter: `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) hue-rotate(${hueRotate}deg) blur(${blur}px) sepia(${sepia}%)`,
+      transform: `scale(${zoomLevel / 100}) ${isFlipped ? "scaleX(-1)" : ""}`,
       transformOrigin: "center center"
     };
   };
@@ -671,30 +856,98 @@ export default function DesignStudio() {
       <canvas ref={canvasRef} className="hidden" />
 
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)]">
+        {/* Top Professional Engine Diagnostics Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-background/80 px-4 py-2.5 backdrop-blur-md font-mono text-[length:var(--text-label)] text-muted-foreground shadow-sm">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="flex items-center gap-1.5 text-foreground font-medium">
+              <Cpu className="size-4 text-foreground" />
+              <span>PIXORA Neural Core v4.5</span>
+            </span>
+
+            <span className="flex items-center gap-1">
+              <Globe className="size-3.5" />
+              <span>Servidor:</span>
+              <select
+                value={selectedRegion}
+                onChange={(e) => {
+                  setSelectedRegion(e.target.value);
+                  setServerLatency(e.target.value.includes("US") ? "12ms" : e.target.value.includes("EU") ? "18ms" : "14ms");
+                  showToast(`🌐 Conetado ao nó: ${e.target.value}`);
+                }}
+                className="bg-transparent text-foreground border-b border-border focus:outline-none cursor-pointer"
+              >
+                <option value="Global Mesh (Automático)" className="bg-background text-foreground">Global Mesh (Automático)</option>
+                <option value="US-East (Virgínia)" className="bg-background text-foreground">US-East (Virgínia)</option>
+                <option value="EU-West (Frankfurt)" className="bg-background text-foreground">EU-West (Frankfurt)</option>
+                <option value="Asia-East (Tóquio)" className="bg-background text-foreground">Asia-East (Tóquio)</option>
+              </select>
+            </span>
+
+            <span className="flex items-center gap-1 text-foreground">
+              <Gauge className="size-3.5" />
+              <span>Latência: {serverLatency}</span>
+            </span>
+
+            <span className="flex items-center gap-1 text-emerald-400">
+              <ShieldCheck className="size-3.5" />
+              <span>GPU Ultra Fast (99.9% Uptime)</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsShortcutsOpen(true)}
+              className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              title="Ver Atalhos de Teclado"
+            >
+              <Command className="size-3.5" />
+              <span>Atalhos [?]</span>
+            </button>
+
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="btn-primary py-1 px-3 text-[length:var(--text-label)] flex items-center gap-1.5 cursor-pointer"
+            >
+              <Maximize2 className="size-3.5" />
+              <span>Modo Pro Imersivo</span>
+            </button>
+          </div>
+        </div>
+
         {/* Header Block matching site aesthetic */}
         <div className="flex flex-col gap-4 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] backdrop-blur-[14px] lg:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                Estúdio de Criação IA Profissional
+                Estúdio de Criação IA de Alta Performance
               </BlurReveal>
-              <BlurReveal as="h2" words="Crie imagens, logótipos, anúncios e vídeos em segundos" delay={0.05} className="max-w-[22ch] text-balance text-[length:var(--text-h1)] font-light mt-1" />
+              <BlurReveal as="h2" words="Crie arte, logótipos, publicidade e vídeos em tempo real" delay={0.05} className="max-w-[24ch] text-balance text-[length:var(--text-h1)] font-light mt-1" />
             </div>
 
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="btn-primary flex items-center gap-2 cursor-pointer transition-transform hover:scale-[1.02]"
-            >
-              <Maximize2 className="size-4" />
-              <span>Modo Estúdio Imersivo Pro (Ecrã Inteiro)</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={handleRandomizePrompt}
+                className="border border-border bg-background/60 px-3.5 py-2 font-mono text-[length:var(--text-label)] text-foreground hover:border-foreground transition-colors flex items-center gap-2 cursor-pointer"
+              >
+                <Shuffle className="size-4" />
+                <span>Inspirar Prompt</span>
+              </button>
+
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="btn-primary flex items-center gap-2 cursor-pointer transition-transform hover:scale-[1.02]"
+              >
+                <Maximize2 className="size-4" />
+                <span>Modo Estúdio Imersivo (Ecrã Inteiro)</span>
+              </button>
+            </div>
           </div>
 
-          <BlurReveal as="p" delay={0.15} className="max-w-[38rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
-            Escreva as suas instruções em texto ou carregue as suas próprias fotos para gerar conteúdos visuais de nível profissional. Ferramentas totalmente otimizadas para o mercado global.
+          <BlurReveal as="p" delay={0.15} className="max-w-[42rem] text-balance text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+            Descreva detalhadamente a sua visão em texto ou carregue imagens próprias. O motor PIXORA AI processa as suas especificações em milissegundos com renderização fotográfica de padrão global.
           </BlurReveal>
 
-          {/* Tab Navigation Bar (All 7 Tools) */}
+          {/* Tab Navigation Bar (All 7 Specialized Tools) */}
           <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-6">
             <button
               onClick={() => handleTabChange("gerador-imagem")}
@@ -789,15 +1042,15 @@ export default function DesignStudio() {
           </div>
         </div>
 
-        {/* Toast Notification Floating Banner */}
+        {/* Floating Toast Alert Banner */}
         {toastMessage && (
           <div className="fixed top-20 right-6 z-50 flex items-center gap-3 border border-foreground bg-background p-4 text-foreground shadow-2xl animate-fade-in font-mono text-[length:var(--text-small)]">
-            <CheckCircle2 className="size-4 text-foreground shrink-0" />
+            <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         )}
 
-        {/* Main Interactive Workstation (2 Column Grid) */}
+        {/* Main Workstation 2-Column Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Controls Column (Left) */}
           <div className="kit-card flex flex-col justify-between gap-6 p-[1.375rem] lg:col-span-5 lg:p-8">
@@ -805,9 +1058,9 @@ export default function DesignStudio() {
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   <Wand2 className="size-4 text-foreground" />
-                  <span>Painel de Comando</span>
+                  <span>Painel de Engenharia de Prompt</span>
                 </div>
-                <span className="font-mono text-[length:var(--text-label)] border border-border px-2 py-0.5 text-muted-foreground">PIXORA PRO v4.2</span>
+                <span className="font-mono text-[length:var(--text-label)] border border-border px-2 py-0.5 text-muted-foreground">PIXORA PRO v4.5</span>
               </div>
 
               {/* Upload Input for Image Editor */}
@@ -825,26 +1078,29 @@ export default function DesignStudio() {
                   />
                   {customImageUpload && (
                     <span className="font-mono text-[length:var(--text-label)] text-foreground">
-                      ✓ Imagem personalizada carregada no canvas.
+                      ✓ Imagem personalizada pronta no estúdio.
                     </span>
                   )}
                 </div>
               )}
 
-              {/* Prompt Text Input */}
+              {/* Main Prompt Input Area */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
                   <label htmlFor="prompt-input" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                     Descreva a sua ideia (Prompt):
                   </label>
-                  <button
-                    onClick={handleEnhancePrompt}
-                    className="flex items-center gap-1 font-mono text-[length:var(--text-label)] text-foreground hover:underline cursor-pointer"
-                    title="Adicionar detalhes técnicos e artísticos automaticamente"
-                  >
-                    <Sparkles className="size-3" />
-                    <span>Aprimorar com IA</span>
-                  </button>
+                  <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)]">
+                    <button
+                      onClick={handleEnhancePrompt}
+                      className="flex items-center gap-1 text-foreground hover:underline cursor-pointer"
+                      title="Adicionar automaticamente especificações artísticas e técnicas"
+                    >
+                      <Sparkles className="size-3 text-amber-400" />
+                      <span>Otimizar IA</span>
+                    </button>
+                    <span className="text-muted-foreground">{(prompt || "").length}/500</span>
+                  </div>
                 </div>
                 <textarea
                   id="prompt-input"
@@ -856,27 +1112,31 @@ export default function DesignStudio() {
                 />
               </div>
 
-              {/* Modifier Tags Pills */}
-              <div className="flex flex-col gap-2">
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1">
-                  <Sparkle className="size-3" /> Tags Rápidas de Estilo:
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {PROMPT_MODIFIERS.map((mod) => (
-                    <button
-                      key={mod}
-                      onClick={() => appendModifierTag(mod)}
-                      className="border border-border bg-background/60 px-2.5 py-1 font-mono text-[length:var(--text-label)] text-muted-foreground hover:border-foreground hover:text-foreground transition-all cursor-pointer"
-                    >
-                      {mod}
-                    </button>
-                  ))}
-                </div>
+              {/* Categorized Prompt Modifier Tags */}
+              <div className="flex flex-col gap-3">
+                {PROMPT_TAG_CATEGORIES.map((cat, idx) => (
+                  <div key={idx} className="flex flex-col gap-1.5">
+                    <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1">
+                      <Sparkle className="size-3 text-foreground" /> {cat.category}:
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {cat.tags.map((tag) => (
+                        <button
+                          key={tag}
+                          onClick={() => appendModifierTag(tag)}
+                          className="border border-border bg-background/60 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] text-muted-foreground hover:border-foreground hover:text-foreground transition-all cursor-pointer"
+                        >
+                          {tag}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* Quick Prompt Suggestions */}
+              {/* Prompt Suggestions */}
               <div className="flex flex-col gap-2 border-t border-border pt-3">
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Exemplos rápidos:</span>
+                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Exemplos para esta ferramenta:</span>
                 <div className="flex flex-col gap-1.5">
                   {SUGGESTIONS[activeTab].map((sug, idx) => (
                     <button
@@ -890,7 +1150,7 @@ export default function DesignStudio() {
                 </div>
               </div>
 
-              {/* Advanced Parameter Controls */}
+              {/* Advanced Parameter Selectors Grid */}
               <div className="grid grid-cols-2 gap-3 border-t border-border pt-4">
                 {/* Estilo Visual */}
                 <div className="flex flex-col gap-1.5">
@@ -900,37 +1160,37 @@ export default function DesignStudio() {
                     onChange={(e) => setSelectedStyle(e.target.value)}
                     className="w-full border border-border bg-background/80 px-2.5 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:border-foreground focus:outline-none cursor-pointer"
                   >
-                    <option value="Fotorrealista">Fotorrealista</option>
+                    <option value="Fotorrealista">Fotorrealista (Camera Raw)</option>
                     <option value="Cyberpunk Neon">Cyberpunk Neon</option>
                     <option value="Vetor Minimalista">Vetor Minimalista</option>
-                    <option value="Arte 3D">Render 3D</option>
+                    <option value="Arte 3D">Render 3D (Octane)</option>
                     <option value="Ilustração Digital">Ilustração Digital</option>
                     <option value="Cinemático AI">Cinemático 8K</option>
                     <option value="Capa Editorial">Capa Editorial</option>
-                    <option value="Aquarela">Aquarela Artística</option>
+                    <option value="Aquarela Artística">Aquarela Artística</option>
                   </select>
                 </div>
 
                 {/* Proporção / Aspect Ratio */}
                 <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Proporção:</span>
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Proporção (Ratio):</span>
                   <select
                     value={selectedRatio}
                     onChange={(e) => setSelectedRatio(e.target.value)}
                     className="w-full border border-border bg-background/80 px-2.5 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:border-foreground focus:outline-none cursor-pointer"
                   >
-                    <option value="1:1">1:1 (Quadrado)</option>
-                    <option value="16:9">16:9 (Landscape / TV)</option>
-                    <option value="9:16">9:16 (Stories / Reels)</option>
-                    <option value="4:3">4:3 (Banner / Capa)</option>
+                    <option value="1:1">1:1 (Quadrado Social)</option>
+                    <option value="16:9">16:9 (Widescreen TV)</option>
+                    <option value="9:16">9:16 (Vertical Stories/Reels)</option>
+                    <option value="4:3">4:3 (Banner / E-book)</option>
                     <option value="3:2">3:2 (Fotografia)</option>
-                    <option value="21:9">21:9 (Ultrawide)</option>
+                    <option value="21:9">21:9 (Ultrawide Cinema)</option>
                   </select>
                 </div>
 
-                {/* Qualidade / Resolução */}
+                {/* Resolução */}
                 <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Qualidade:</span>
+                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">Resolução Render:</span>
                   <select
                     value={selectedRes}
                     onChange={(e) => setSelectedRes(e.target.value)}
@@ -938,7 +1198,7 @@ export default function DesignStudio() {
                   >
                     <option value="HD 1080p">HD 1080p</option>
                     <option value="4K Ultra">4K Ultra HD</option>
-                    <option value="8K Master">8K Master Render</option>
+                    <option value="8K Master">8K Master Studio</option>
                   </select>
                 </div>
 
@@ -950,13 +1210,78 @@ export default function DesignStudio() {
                     onChange={(e) => setSelectedLighting(e.target.value)}
                     className="w-full border border-border bg-background/80 px-2.5 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:border-foreground focus:outline-none cursor-pointer"
                   >
-                    <option value="Luz de Estúdio">Luz de Estúdio</option>
-                    <option value="Neon Cyberpunk">Neon Cyberpunk</option>
+                    <option value="Luz de Estúdio">Luz de Estúdio (Softbox)</option>
+                    <option value="Neon Cyberpunk">Neon RGB Cyberpunk</option>
                     <option value="Pôr do Sol">Pôr do Sol Dourado</option>
-                    <option value="Luz Dramática">Luz Dramática</option>
-                    <option value="Luz Natural">Luz Natural Soft</option>
+                    <option value="Luz Dramática">Luz Dramática Contrastada</option>
+                    <option value="Luz Natural">Luz Natural Difusa</option>
                   </select>
                 </div>
+              </div>
+
+              {/* CFG Scale & Denoising Controls */}
+              <div className="grid grid-cols-2 gap-3 border-t border-border pt-3">
+                <div className="flex flex-col gap-1">
+                  <div className="flex justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
+                    <span>CFG Guidance:</span>
+                    <span className="text-foreground">{cfgScale}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="1.0"
+                    max="20.0"
+                    step="0.5"
+                    value={cfgScale}
+                    onChange={(e) => setCfgScale(Number(e.target.value))}
+                    className="w-full accent-foreground cursor-pointer"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <div className="flex justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
+                    <span>Sampler Steps:</span>
+                    <span className="text-foreground">{samplerSteps}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="20"
+                    max="100"
+                    step="5"
+                    value={samplerSteps}
+                    onChange={(e) => setSamplerSteps(Number(e.target.value))}
+                    className="w-full accent-foreground cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              {/* Seed Control */}
+              <div className="flex flex-col gap-1 border-t border-border pt-3">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="seed-input" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    Semente (Seed):
+                  </label>
+                  <button
+                    onClick={() => {
+                      const r = Math.floor(Math.random() * 9000000) + 1000000;
+                      setSeed(r);
+                      setIsSeedRandom(true);
+                      showToast(`🎲 Nova semente definida: ${r}`);
+                    }}
+                    className="font-mono text-[length:var(--text-label)] text-foreground hover:underline cursor-pointer"
+                  >
+                    🎲 Nova Semente
+                  </button>
+                </div>
+                <input
+                  id="seed-input"
+                  type="number"
+                  value={seed}
+                  onChange={(e) => {
+                    setSeed(Number(e.target.value));
+                    setIsSeedRandom(false);
+                  }}
+                  className="w-full border border-border bg-background/80 px-2.5 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:border-foreground focus:outline-none"
+                />
               </div>
 
               {/* Negative Prompt */}
@@ -974,32 +1299,32 @@ export default function DesignStudio() {
               </div>
             </div>
 
-            {/* Action Trigger Button */}
+            {/* Action Trigger Button & Status */}
             <div className="flex flex-col gap-2 border-t border-border pt-4">
               <button
                 onClick={handleGenerate}
                 disabled={isGenerating}
                 className={cn(
-                  "btn-primary w-full justify-center transition-all cursor-pointer py-3",
-                  isGenerating && "opacity-75 cursor-not-allowed"
+                  "btn-primary w-full justify-center transition-all cursor-pointer py-3.5 text-[length:var(--text-body)] font-medium tracking-wide",
+                  isGenerating && "opacity-80 cursor-not-allowed"
                 )}
               >
                 {isGenerating ? (
                   <div className="flex items-center gap-2">
-                    <RefreshCw className="size-4 animate-spin text-background" />
-                    <span>A sintetizar com IA...</span>
+                    <RefreshCw className="size-5 animate-spin text-background" />
+                    <span>A sintetizar no servidor...</span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <Sparkles className="size-4" />
-                    <span>Gerar com PIXORA AI</span>
+                    <Sparkles className="size-5" />
+                    <span>Sintetizar com PIXORA AI (Ctrl+Enter)</span>
                   </div>
                 )}
               </button>
 
               <div className="flex items-center justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
-                <span>Créditos ilimitados de teste</span>
-                <span className="text-foreground">Modo Ativo</span>
+                <span className="flex items-center gap-1"><Zap className="size-3 text-emerald-400" /> Créditos ilimitados ativos</span>
+                <span className="text-foreground">Semente: {seed}</span>
               </div>
             </div>
           </div>
@@ -1007,38 +1332,49 @@ export default function DesignStudio() {
           {/* Canvas & Result Preview Column (Right) */}
           <div className="kit-card flex flex-col justify-between gap-6 p-[1.375rem] lg:col-span-7 lg:p-8">
             <div className="flex flex-col gap-4">
-              {/* Status Bar */}
+              {/* Status & Viewport Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                   <Eye className="size-4 text-foreground" />
-                  <span>Resultado & Canvas Interativo</span>
+                  <span>Canvas Interativo (Tempo de Render: {currentResult.renderTime || "0.36s"})</span>
                 </div>
 
-                {/* Zoom & Grid Controls */}
+                {/* Zoom, Grid & Canvas Controls */}
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setZoomLevel((z) => Math.max(50, z - 25))}
                     className="border border-border p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    title="Zoom Out (-25%)"
+                    title="Diminuir Zoom (-25%)"
                   >
                     <ZoomOut className="size-3.5" />
                   </button>
                   <span className="font-mono text-[length:var(--text-label)] text-foreground">{zoomLevel}%</span>
                   <button
-                    onClick={() => setZoomLevel((z) => Math.min(200, z + 25))}
+                    onClick={() => setZoomLevel((z) => Math.min(300, z + 25))}
                     className="border border-border p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                    title="Zoom In (+25%)"
+                    title="Aumentar Zoom (+25%)"
                   >
                     <ZoomIn className="size-3.5" />
                   </button>
 
                   <button
-                    onClick={() => setShowGrid((g) => !g)}
+                    onClick={() => setIsFlipped((f) => !f)}
                     className={cn(
                       "border p-1 transition-colors cursor-pointer ml-1",
+                      isFlipped ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"
+                    )}
+                    title="Inverter Horizontalmente (Mirror)"
+                  >
+                    <FlipHorizontal className="size-3.5" />
+                  </button>
+
+                  <button
+                    onClick={() => setShowGrid((g) => !g)}
+                    className={cn(
+                      "border p-1 transition-colors cursor-pointer",
                       showGrid ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"
                     )}
-                    title="Alternar Grelha de Enquadramento"
+                    title="Grelha de Enquadramento 3x3"
                   >
                     <Grid className="size-3.5" />
                   </button>
@@ -1056,9 +1392,9 @@ export default function DesignStudio() {
                 </div>
               </div>
 
-              {/* Canvas Image Container with Filters and Overlays */}
-              <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-black/50 shadow-inner flex items-center justify-center">
-                {/* Rule of Thirds Grid Overlay */}
+              {/* Viewport Canvas Frame */}
+              <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-black/60 shadow-2xl flex items-center justify-center">
+                {/* Grid Overlay */}
                 {showGrid && (
                   <div className="absolute inset-0 z-20 pointer-events-none border border-foreground/30 grid grid-cols-3 grid-rows-3">
                     <div className="border border-foreground/20" />
@@ -1073,10 +1409,10 @@ export default function DesignStudio() {
                   </div>
                 )}
 
-                {/* Watermark Overlay */}
+                {/* Watermark Tag */}
                 {showWatermark && (
-                  <div className="absolute top-4 left-4 z-20 pointer-events-none border border-foreground/40 bg-black/70 px-2.5 py-1 font-mono text-[length:var(--text-label)] text-foreground backdrop-blur-md">
-                    PIXORA 8K PRO MASTER
+                  <div className="absolute top-4 left-4 z-20 pointer-events-none border border-foreground/40 bg-black/80 px-3 py-1 font-mono text-[length:var(--text-label)] text-foreground backdrop-blur-md">
+                    PIXORA AI 8K MASTER
                   </div>
                 )}
 
@@ -1084,12 +1420,12 @@ export default function DesignStudio() {
                   <div className="flex h-full flex-col items-center justify-center p-6 text-center z-10">
                     <div className="relative flex size-16 items-center justify-center">
                       <div className="absolute inset-0 rounded-full border-2 border-foreground border-t-transparent animate-spin" />
-                      <Sparkles className="size-6 text-foreground animate-pulse" />
+                      <Sparkles className="size-6 text-amber-400 animate-pulse" />
                     </div>
                     <p className="mt-4 font-mono text-[length:var(--text-small)] text-foreground animate-pulse">
                       {steps[genStepIndex]}
                     </p>
-                    <div className="mt-4 w-48 h-1 overflow-hidden bg-border rounded-full">
+                    <div className="mt-4 w-56 h-1.5 overflow-hidden bg-border rounded-full">
                       <div
                         className="h-full bg-foreground transition-all duration-300"
                         style={{ width: `${((genStepIndex + 1) / steps.length) * 100}%` }}
@@ -1118,16 +1454,21 @@ export default function DesignStudio() {
                       />
                     )}
 
-                    {/* Overlay Prompt */}
-                    <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 transition-opacity duration-300">
-                      <p className="font-mono text-[length:var(--text-label)] text-foreground/90 line-clamp-2">
-                        "{currentResult.prompt}"
-                      </p>
+                    {/* Bottom Prompt Caption Bar */}
+                    <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 transition-opacity duration-300">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-mono text-[length:var(--text-label)] text-foreground/90 line-clamp-2">
+                          "{currentResult.prompt}"
+                        </p>
+                        <span className="font-mono text-[10px] border border-border bg-black/80 px-2 py-0.5 text-muted-foreground shrink-0">
+                          {currentResult.resolution || "8K Master"}
+                        </span>
+                      </div>
                     </div>
 
                     <button
                       onClick={() => setIsModalOpen(true)}
-                      className="absolute top-3 right-3 z-10 border border-border bg-black/70 p-2 text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute top-3 right-3 z-10 border border-border bg-black/80 p-2 text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                       title="Abrir em Ecrã Inteiro"
                     >
                       <Maximize2 className="size-4" />
@@ -1136,11 +1477,11 @@ export default function DesignStudio() {
                 )}
               </div>
 
-              {/* Color Palette Extractor Bar */}
+              {/* Color Palette Bar */}
               <div className="flex items-center justify-between border border-border bg-background/40 p-3">
                 <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1.5">
                   <Pipette className="size-3.5 text-foreground" />
-                  <span>Paleta de Cores Extraída da Arte:</span>
+                  <span>Paleta de Cores Extraída:</span>
                 </span>
                 <div className="flex items-center gap-2">
                   {currentColors.map((hex, i) => (
@@ -1164,7 +1505,7 @@ export default function DesignStudio() {
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground flex items-center gap-1.5">
                     <SlidersHorizontal className="size-3.5" />
-                    <span>Filtros & Ajustes de Cor ao Vivo:</span>
+                    <span>Filtros & Tratamento de Imagem ao Vivo:</span>
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[length:var(--text-label)] text-foreground">Filtro: {activeFilterName}</span>
@@ -1179,7 +1520,7 @@ export default function DesignStudio() {
                   </div>
                 </div>
 
-                {/* Preset Filters Buttons */}
+                {/* Filter Preset Pills */}
                 <div className="flex flex-wrap gap-1.5">
                   {FILTER_PRESETS.map((fp) => (
                     <button
@@ -1197,7 +1538,7 @@ export default function DesignStudio() {
                   ))}
                 </div>
 
-                {/* Fine Control Sliders */}
+                {/* Live Controls Sliders */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 border-t border-border">
                   <div className="flex flex-col gap-1">
                     <div className="flex justify-between font-mono text-[length:var(--text-label)] text-muted-foreground">
@@ -1261,7 +1602,7 @@ export default function DesignStudio() {
                 </div>
               </div>
 
-              {/* Toolbar & Export Options */}
+              {/* Export Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -1281,17 +1622,26 @@ export default function DesignStudio() {
                   </button>
                 </div>
 
-                {/* Export Format Selector & Download Trigger */}
+                {/* Export Options */}
                 <div className="flex items-center gap-2">
                   <select
                     value={exportFormat}
                     onChange={(e) => setExportFormat(e.target.value)}
                     className="border border-border bg-background px-2 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:outline-none cursor-pointer"
                   >
-                    <option value="PNG">PNG (Alta Resolução)</option>
-                    <option value="JPG">JPG (Compacto)</option>
-                    <option value="WEBP">WEBP (Web Otimizado)</option>
-                    <option value="SVG">SVG (Estrutura Vetorial)</option>
+                    <option value="PNG">PNG 4K (Ultra)</option>
+                    <option value="JPG">JPG HD (Compacto)</option>
+                    <option value="WEBP">WEBP (Web Speed)</option>
+                    <option value="SVG">SVG Vetor</option>
+                  </select>
+
+                  <select
+                    value={exportDpi}
+                    onChange={(e) => setExportDpi(e.target.value)}
+                    className="border border-border bg-background px-2 py-1.5 font-mono text-[length:var(--text-label)] text-foreground focus:outline-none cursor-pointer hidden sm:block"
+                  >
+                    <option value="300 DPI (Impressão)">300 DPI (Print)</option>
+                    <option value="72 DPI (Digital)">72 DPI (Screen)</option>
                   </select>
 
                   <button
@@ -1299,7 +1649,7 @@ export default function DesignStudio() {
                     className="btn-primary flex items-center gap-2 py-1.5 text-[length:var(--text-label)] cursor-pointer"
                   >
                     <Download className="size-3.5" />
-                    <span>Exportar Ficheiro</span>
+                    <span>Exportar</span>
                   </button>
                 </div>
               </div>
@@ -1307,73 +1657,124 @@ export default function DesignStudio() {
           </div>
         </div>
 
-        {/* Dynamic Personal Gallery Section with Persistence */}
-        {savedGallery.length > 0 && (
-          <div className="kit-card p-[1.375rem] lg:p-8">
+        {/* Saved Gallery & Generation History Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Saved Gallery Card */}
+          <div className="kit-card p-[1.375rem] lg:p-8 lg:col-span-8">
             <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
               <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                 <Bookmark className="size-4 text-foreground" />
-                <span>Minha Galeria Pessoal de Criações ({savedGallery.length})</span>
+                <span>Minha Galeria Pessoal ({savedGallery.length})</span>
               </div>
-              <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">Sessão Guardada</span>
+              <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">Guardado em LocalStorage</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {savedGallery.map((item) => (
-                <div key={item.id} className="border border-border bg-background/50 flex flex-col gap-2 p-3 group">
-                  <div className="relative aspect-square overflow-hidden bg-black/50">
-                    <Media src={item.imageSrc} alt={item.alt} className="size-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                    <span className="absolute top-2 left-2 border border-border bg-black/80 px-2 py-0.5 font-mono text-[length:var(--text-label)] text-foreground">
-                      {item.tag}
-                    </span>
-                    <button
-                      onClick={() => handleRemoveFromGallery(item.id)}
-                      className="absolute top-2 right-2 border border-border bg-black/80 p-1.5 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                      title="Remover da Galeria"
-                    >
-                      <Trash2 className="size-3.5" />
-                    </button>
+            {savedGallery.length === 0 ? (
+              <p className="font-mono text-[length:var(--text-small)] text-muted-foreground py-6 text-center">
+                Ainda não guardou nenhum design na galeria. Clique em "Guardar na Galeria" para guardar as suas criações favoritas.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {savedGallery.map((item) => (
+                  <div key={item.id} className="border border-border bg-background/50 flex flex-col gap-2 p-3 group">
+                    <div className="relative aspect-square overflow-hidden bg-black/50">
+                      <Media src={item.imageSrc} alt={item.alt} className="size-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <span className="absolute top-2 left-2 border border-border bg-black/80 px-2 py-0.5 font-mono text-[length:var(--text-label)] text-foreground">
+                        {item.tag}
+                      </span>
+                      <button
+                        onClick={() => handleRemoveFromGallery(item.id)}
+                        className="absolute top-2 right-2 border border-border bg-black/80 p-1.5 text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                        title="Remover da Galeria"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+                    <p className="font-mono text-[length:var(--text-label)] text-muted-foreground line-clamp-2 mt-1">
+                      "{item.prompt}"
+                    </p>
+                    <div className="flex items-center justify-between border-t border-border pt-2 mt-auto font-mono text-[length:var(--text-label)]">
+                      <span className="text-muted-foreground">{item.style}</span>
+                      <button
+                        onClick={() => {
+                          setCurrentResult(item);
+                          setPrompt(item.prompt);
+                          window.scrollTo({ top: document.getElementById("studio")?.offsetTop || 0, behavior: "smooth" });
+                        }}
+                        className="btn-link text-[length:var(--text-label)] cursor-pointer"
+                      >
+                        Carregar no Canvas
+                      </button>
+                    </div>
                   </div>
-                  <p className="font-mono text-[length:var(--text-label)] text-muted-foreground line-clamp-2 mt-1">
-                    "{item.prompt}"
-                  </p>
-                  <div className="flex items-center justify-between border-t border-border pt-2 mt-auto">
-                    <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">{item.style}</span>
-                    <button
-                      onClick={() => {
-                        setCurrentResult(item);
-                        setPrompt(item.prompt);
-                        window.scrollTo({ top: document.getElementById("studio")?.offsetTop || 0, behavior: "smooth" });
-                      }}
-                      className="btn-link text-[length:var(--text-label)] cursor-pointer"
-                    >
-                      Carregar no Estúdio
-                    </button>
-                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Recent Generations Feed */}
+          <div className="kit-card p-[1.375rem] lg:p-8 lg:col-span-4 flex flex-col justify-between">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  <History className="size-4 text-foreground" />
+                  <span>Histórico Recente</span>
                 </div>
-              ))}
+                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">Últimas 5 criações</span>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                {generationHistory.slice(0, 4).map((hist) => (
+                  <div
+                    key={hist.id}
+                    onClick={() => {
+                      setCurrentResult(hist);
+                      setPrompt(hist.prompt);
+                    }}
+                    className="flex items-center gap-3 border border-border p-2 bg-background/40 hover:border-foreground transition-colors cursor-pointer group"
+                  >
+                    <div className="size-12 overflow-hidden bg-black shrink-0 relative">
+                      <Media src={hist.imageSrc} alt={hist.alt} className="size-full object-cover" />
+                    </div>
+                    <div className="flex flex-col overflow-hidden">
+                      <span className="font-mono text-[length:var(--text-label)] text-foreground truncate group-hover:underline">
+                        {hist.prompt}
+                      </span>
+                      <div className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
+                        <span>{hist.tag}</span>
+                        <span>•</span>
+                        <span>{hist.renderTime || "0.36s"}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-border pt-4 mt-4 font-mono text-[length:var(--text-label)] text-muted-foreground">
+              ⚡ Motor neural ativo e otimizado para utilizadores globais.
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Fullscreen Interactive Studio Workspace Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-background text-foreground overflow-hidden animate-fade-in">
-          {/* Modal Header Bar */}
-          <div className="flex items-center justify-between border-b border-border bg-background/90 px-6 py-4 backdrop-blur-md">
+          {/* Modal Top Bar */}
+          <div className="flex items-center justify-between border-b border-border bg-background/95 px-6 py-3.5 backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <Zap className="size-5 text-foreground" />
+              <Zap className="size-5 text-amber-400" />
               <span className="font-mono text-[length:var(--text-body)] font-medium">PIXORA AI — Estúdio Profissional Imersivo</span>
               <span className="border border-border bg-background/60 px-2.5 py-0.5 font-mono text-[length:var(--text-label)] text-muted-foreground">
-                Modo Ecrã Inteiro
+                Modo Ecrã Inteiro 8K
               </span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 font-mono text-[length:var(--text-label)]">
               <button
                 onClick={handleRealDownload}
-                className="btn-primary flex items-center gap-2 py-1.5 text-[length:var(--text-small)]"
+                className="btn-primary flex items-center gap-2 py-1.5 px-4 text-[length:var(--text-small)]"
               >
                 <Download className="size-4" />
                 <span>Exportar {exportFormat}</span>
@@ -1382,84 +1783,84 @@ export default function DesignStudio() {
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="border border-border p-2 text-foreground hover:bg-foreground hover:text-background transition-colors cursor-pointer"
-                title="Fechar Modo Ecrã Inteiro (Esc)"
+                title="Fechar (Esc)"
               >
                 <X className="size-5" />
               </button>
             </div>
           </div>
 
-          {/* Modal Body: 3 Drawer Layout */}
+          {/* Modal Workstation Main Layout */}
           <div className="grid flex-1 grid-cols-1 lg:grid-cols-12 overflow-hidden">
             {/* Left Control Drawer */}
-            <div className="lg:col-span-4 border-r border-border p-6 overflow-y-auto flex flex-col gap-6 bg-background/50">
+            <div className="lg:col-span-4 border-r border-border p-6 overflow-y-auto flex flex-col gap-6 bg-background/60">
               <div className="flex flex-col gap-3">
                 <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                  Ferramenta Selecionada:
+                  Selecione a Ferramenta:
                 </span>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => handleTabChange("gerador-imagem")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "gerador-imagem" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "gerador-imagem" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Imagens AI
+                    Gerador Imagens
                   </button>
                   <button
                     onClick={() => handleTabChange("gerador-logo")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "gerador-logo" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "gerador-logo" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Logótipos
+                    Criador Logótipos
                   </button>
                   <button
                     onClick={() => handleTabChange("design-publicitario")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "design-publicitario" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "design-publicitario" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Publicidade
+                    Design Publicitário
                   </button>
                   <button
                     onClick={() => handleTabChange("arte-3d")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "arte-3d" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "arte-3d" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Renders 3D
+                    Arte & Renders 3D
                   </button>
                   <button
                     onClick={() => handleTabChange("gerador-capas")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "gerador-capas" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "gerador-capas" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Capas E-book
+                    Gerador Capas
                   </button>
                   <button
                     onClick={() => handleTabChange("editor-imagem")}
                     className={cn(
                       "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "editor-imagem" ? "border-foreground bg-foreground text-background" : "border-border"
+                      activeTab === "editor-imagem" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Editor 4K
+                    Editor 4K AI
                   </button>
                   <button
                     onClick={() => handleTabChange("gerador-video")}
                     className={cn(
-                      "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer",
-                      activeTab === "gerador-video" ? "border-foreground bg-foreground text-background" : "border-border col-span-2"
+                      "p-2 border font-mono text-[length:var(--text-label)] text-left cursor-pointer col-span-2",
+                      activeTab === "gerador-video" ? "border-foreground bg-foreground text-background font-medium" : "border-border"
                     )}
                   >
-                    Vídeos AI
+                    Gerador de Vídeos MP4
                   </button>
                 </div>
               </div>
@@ -1478,28 +1879,28 @@ export default function DesignStudio() {
               </div>
 
               {/* Options */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 font-mono text-[length:var(--text-label)]">
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">Estilo:</span>
+                  <span className="text-muted-foreground">Estilo Visual:</span>
                   <select
                     value={selectedStyle}
                     onChange={(e) => setSelectedStyle(e.target.value)}
-                    className="border border-border bg-background p-2 font-mono text-[length:var(--text-label)]"
+                    className="border border-border bg-background p-2"
                   >
                     <option value="Fotorrealista">Fotorrealista</option>
                     <option value="Cyberpunk Neon">Cyberpunk Neon</option>
                     <option value="Vetor Minimalista">Vetor Minimalista</option>
-                    <option value="Arte 3D">Arte 3D</option>
-                    <option value="Cinemático AI">Cinemático AI</option>
+                    <option value="Arte 3D">Arte 3D Render</option>
+                    <option value="Cinemático AI">Cinemático 8K</option>
                   </select>
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">Proporção:</span>
+                  <span className="text-muted-foreground">Proporção:</span>
                   <select
                     value={selectedRatio}
                     onChange={(e) => setSelectedRatio(e.target.value)}
-                    className="border border-border bg-background p-2 font-mono text-[length:var(--text-label)]"
+                    className="border border-border bg-background p-2"
                   >
                     <option value="1:1">1:1</option>
                     <option value="16:9">16:9</option>
@@ -1512,15 +1913,15 @@ export default function DesignStudio() {
               <button
                 onClick={handleGenerate}
                 disabled={isGenerating}
-                className="btn-primary w-full justify-center py-3 mt-auto cursor-pointer"
+                className="btn-primary w-full justify-center py-3.5 mt-auto cursor-pointer"
               >
-                {isGenerating ? "A sintetizar..." : "Sintetizar com PIXORA AI"}
+                {isGenerating ? "A sintetizar no servidor..." : "Sintetizar com PIXORA AI"}
               </button>
             </div>
 
             {/* Center Canvas */}
-            <div className="lg:col-span-8 p-6 flex flex-col justify-between items-center bg-black/40 overflow-hidden">
-              <div className="relative isolate flex-1 w-full max-w-4xl flex items-center justify-center overflow-hidden border border-border">
+            <div className="lg:col-span-8 p-6 flex flex-col justify-between items-center bg-black/70 overflow-hidden">
+              <div className="relative isolate flex-1 w-full max-w-5xl flex items-center justify-center overflow-hidden border border-border bg-black/90">
                 {isGenerating ? (
                   <div className="flex flex-col items-center gap-4">
                     <RefreshCw className="size-8 text-foreground animate-spin" />
@@ -1536,20 +1937,63 @@ export default function DesignStudio() {
                 )}
               </div>
 
-              <div className="flex items-center gap-4 border-t border-border pt-4 w-full max-w-4xl justify-between">
-                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
+              <div className="flex items-center gap-4 border-t border-border pt-4 w-full max-w-5xl justify-between font-mono text-[length:var(--text-label)]">
+                <span className="text-muted-foreground truncate max-w-md">
                   Prompt: "{currentResult.prompt}"
                 </span>
                 <div className="flex items-center gap-2">
-                  <button onClick={handleSaveToGallery} className="btn-secondary py-1 text-[length:var(--text-label)]">
+                  <button onClick={handleSaveToGallery} className="btn-secondary py-1.5 px-3 text-[length:var(--text-label)]">
                     Guardar
                   </button>
-                  <button onClick={() => setIsModalOpen(false)} className="btn-primary py-1 text-[length:var(--text-label)]">
+                  <button onClick={() => setIsModalOpen(false)} className="btn-primary py-1.5 px-4 text-[length:var(--text-label)]">
                     Concluído
                   </button>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Keyboard Shortcuts Cheatsheet Modal */}
+      {isShortcutsOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-in">
+          <div className="border border-border bg-background p-6 max-w-md w-full flex flex-col gap-4 font-mono">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <Command className="size-4" />
+                <span>Atalhos de Teclado PIXORA AI</span>
+              </div>
+              <button onClick={() => setIsShortcutsOpen(false)} className="text-muted-foreground hover:text-foreground">
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2.5 text-[length:var(--text-small)]">
+              <div className="flex justify-between border-b border-border/50 pb-1.5">
+                <span className="text-muted-foreground">Sintetizar Design</span>
+                <kbd className="border border-border bg-background/80 px-2 py-0.5 text-foreground">Ctrl + Enter</kbd>
+              </div>
+              <div className="flex justify-between border-b border-border/50 pb-1.5">
+                <span className="text-muted-foreground">Fechar Modais</span>
+                <kbd className="border border-border bg-background/80 px-2 py-0.5 text-foreground">Esc</kbd>
+              </div>
+              <div className="flex justify-between border-b border-border/50 pb-1.5">
+                <span className="text-muted-foreground">Grelha de Enquadramento</span>
+                <kbd className="border border-border bg-background/80 px-2 py-0.5 text-foreground">Grelha Button</kbd>
+              </div>
+              <div className="flex justify-between border-b border-border/50 pb-1.5">
+                <span className="text-muted-foreground">Modo Ecrã Inteiro Pro</span>
+                <kbd className="border border-border bg-background/80 px-2 py-0.5 text-foreground">Modo Pro</kbd>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setIsShortcutsOpen(false)}
+              className="btn-primary w-full justify-center py-2 mt-2 text-[length:var(--text-label)] cursor-pointer"
+            >
+              Compreendido
+            </button>
           </div>
         </div>
       )}
