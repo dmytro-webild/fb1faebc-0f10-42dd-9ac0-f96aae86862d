@@ -138,7 +138,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       style: "Cinemático AI",
       aspectRatio: "16:9",
       imageSrc: "photo://cinematic futuristic city at night rain neon lights slow motion",
-      videoSrc: "video://cinematic futuristic city night slow motion neon lights",
+      videoSrc: "https://videos.pexels.com/video-files/27985966/12281487_1280_720_30fps.mp4",
       alt: "Animação de vídeo cinemático de cidade futurista",
       tag: "Vídeo AI"
     },
@@ -147,7 +147,7 @@ const TOOL_PRESETS: Record<StudioTab, PresetItem[]> = {
       style: "Animação 3D",
       aspectRatio: "1:1",
       imageSrc: "photo://abstract 3d glowing particle loops motion graphics wallpaper",
-      videoSrc: "video://abstract 3d glowing motion graphics particles loop",
+      videoSrc: "https://videos.pexels.com/video-files/41194931/17644985_1280_720_24fps.mp4",
       alt: "Animação 3D de partículas de luz em loop",
       tag: "Vídeo AI"
     }
